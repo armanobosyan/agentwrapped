@@ -447,6 +447,11 @@ button {
   border-radius: 4px;
 }
 
+.paper .foot .strip i,
+.whitehot .foot .strip i {
+  box-shadow: inset 0 0 0 2px rgba(21, 13, 9, 0.12);
+}
+
 /* Odometer */
 
 .odo {

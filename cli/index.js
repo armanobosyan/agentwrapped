@@ -56,10 +56,10 @@ const ember = paint('38;2;255;106;44')
 const num = (n) => Math.round(n).toLocaleString('en-US')
 const log = (line = '') => !args.json && console.log(line)
 
-function compact(n) {
-  if (n >= 1e9) return `${(n / 1e9).toFixed(1)}B`
-  if (n >= 1e6) return `${(n / 1e6).toFixed(1)}M`
-  if (n >= 1e3) return `${(n / 1e3).toFixed(1)}K`
+function compact(n, units = ['K', 'M', 'B']) {
+  if (n >= 1e9) return `${(n / 1e9).toFixed(1)}${units[2]}`
+  if (n >= 1e6) return `${(n / 1e6).toFixed(1)}${units[1]}`
+  if (n >= 1e3) return `${(n / 1e3).toFixed(1)}${units[0]}`
   return String(Math.round(n))
 }
 
@@ -96,7 +96,7 @@ async function scan(label, files, collect, unit) {
   const total = files.reduce((n, f) => n + size(f), 0)
   const bar = progress(label, total)
   await collect(files, (file) => bar.tick(size(file)))
-  bar.end(`${num(files.length)} ${unit}${files.length === 1 ? '' : 's'} · ${compact(total)}B read`)
+  bar.end(`${num(files.length)} ${unit}${files.length === 1 ? '' : 's'} · ${compact(total, [' KB', ' MB', ' GB'])} read`)
 }
 
 log()

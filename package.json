@@ -18,7 +18,8 @@
     "build": "vite build",
     "sample": "node cli/index.js --json > web/dev/sample.json",
     "test": "node --test test/",
-    "typecheck": "tsc --noEmit -p web"
+    "typecheck": "tsc --noEmit -p web",
+    "prepack": "vite build"
   },
   "license": "MIT",
   "devDependencies": {
