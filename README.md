@@ -2,7 +2,7 @@
 
 Your year with AI coding agents, as a story you can share.
 
-`agent-wrapped` reads the local history of your coding agents, adds up the year, and opens a page with animated story slides: tokens burned, the bill at API prices, the year as a heatmap, your hottest day, your hours, your crew, models and projects, what your agents did, how many ran at once, your prompt habits, and your agent persona. Every slide saves as a 1080 × 1920 image for stories.
+`agent-wrapped` reads the local history of your coding agents, adds up the year, and opens a page with animated story slides: tokens burned, the bill at API prices, the year as a heatmap, your hottest day, your hours, your crew, models and projects, what your agents did, how many ran at once, your prompt habits, and your agent persona. Every slide saves as a 1080 × 1920 image for stories, and the summary card also saves as a 1080 × 1350 image for feed posts.
 
 ## Run
 

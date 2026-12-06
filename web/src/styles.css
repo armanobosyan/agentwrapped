@@ -529,6 +529,38 @@ button {
   place-items: center;
 }
 
+.sheet-preview.post {
+  aspect-ratio: 4 / 5;
+}
+
+.sizes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(243, 235, 223, 0.06);
+  margin-bottom: 4px;
+}
+
+.sizes button {
+  flex: 1;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: rgba(243, 235, 223, 0.6);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.sizes button.on {
+  background: rgba(243, 235, 223, 0.14);
+  color: var(--bone);
+}
+
+.slide.post {
+  height: 1350px;
+  padding: 96px 96px 0;
+}
+
 .sheet-preview img {
   width: 100%;
   height: 100%;

@@ -5,18 +5,18 @@ import { ICON } from './icons'
 import type { Slide } from './story'
 import type { Data } from './types'
 
-/** Renders a slide at full size (1080 × 1920) in its finished state. */
-export async function renderPng(slide: Slide, d: Data): Promise<Blob> {
+/** Renders a slide in its finished state: 1080 × 1920 for stories, or 1080 × 1350 for posts. */
+export async function renderPng(slide: Slide, d: Data, post = false): Promise<Blob> {
   const host = document.createElement('div')
   host.className = 'export-host'
   const el = document.createElement('section')
-  el.className = `slide ${slide.theme}`
-  el.innerHTML = slide.render(d)
+  el.className = `slide ${slide.theme}${post ? ' post' : ''}`
+  el.innerHTML = post && slide.post ? slide.post(d) : slide.render(d)
   host.append(el)
   document.body.append(host)
   try {
     await document.fonts.ready
-    return await domToBlob(el, { width: 1080, height: 1920, scale: 1, type: 'image/png' })
+    return await domToBlob(el, { width: 1080, height: post ? 1350 : 1920, scale: 1, type: 'image/png' })
   } finally {
     host.remove()
   }
@@ -37,7 +37,8 @@ export function withoutProjects(d: Data): Data {
   }
 }
 
-const fileName = (d: Data, i: number, slide: Slide) => `agent-wrapped-${d.year}-${String(i + 1).padStart(2, '0')}-${slide.id}.png`
+const fileName = (d: Data, i: number, slide: Slide, post = false) =>
+  `agent-wrapped-${d.year}-${String(i + 1).padStart(2, '0')}-${slide.id}${post ? '-post' : ''}.png`
 
 function download(blob: Blob, name: string) {
   const a = document.createElement('a')
@@ -74,7 +75,8 @@ export function openShare(slides: Slide[], index: number, data: Data, onClose: (
       <div class="sheet-preview"><div class="spinner"></div></div>
       <div class="sheet-actions">
         <h2>Share this slide</h2>
-        <p>1080 × 1920 PNG, sized for stories.<br>Made on your computer. Nothing is uploaded.</p>
+        ${slide.post ? '<div class="sizes" role="radiogroup" aria-label="Image size"><button class="on" data-size="story" role="radio" aria-checked="true">Story 9:16</button><button data-size="post" role="radio" aria-checked="false">Post 4:5</button></div>' : ''}
+        <p class="size-note">1080 × 1920 PNG, sized for stories.<br>Made on your computer. Nothing is uploaded.</p>
         <button class="pill primary" data-act="save">${ICON.download}<span>Save image</span></button>
         <button class="pill" data-act="copy">${ICON.copy}<span>Copy image</span></button>
         ${canShareFiles ? `<button class="pill" data-act="native">${ICON.share}<span>Share…</span></button>` : ''}
@@ -89,11 +91,25 @@ export function openShare(slides: Slide[], index: number, data: Data, onClose: (
   const preview = sheet.querySelector<HTMLElement>('.sheet-preview')!
   const hide = sheet.querySelector<HTMLInputElement>('[data-act="hide"]')
   const current = () => (hide?.checked ? withoutProjects(data) : data)
+  let post = false
   let png: Promise<Blob>
+
+  for (const button of sheet.querySelectorAll<HTMLButtonElement>('[data-size]')) {
+    button.addEventListener('click', () => {
+      post = button.dataset.size === 'post'
+      for (const b of sheet.querySelectorAll<HTMLButtonElement>('[data-size]')) {
+        b.classList.toggle('on', b === button)
+        b.setAttribute('aria-checked', String(b === button))
+      }
+      preview.classList.toggle('post', post)
+      sheet.querySelector('.size-note')!.innerHTML = `1080 × ${post ? '1350 PNG, sized for feed posts' : '1920 PNG, sized for stories'}.<br>Made on your computer. Nothing is uploaded.`
+      refresh()
+    })
+  }
 
   const refresh = () => {
     preview.innerHTML = '<div class="spinner"></div>'
-    png = renderPng(slide, current())
+    png = renderPng(slide, current(), post)
     png
       .then((blob) => {
         const img = new Image()
@@ -121,7 +137,7 @@ export function openShare(slides: Slide[], index: number, data: Data, onClose: (
   }
 
   sheet.querySelector('[data-act="save"]')!.addEventListener('click', async () => {
-    download(await png, fileName(data, index, slide))
+    download(await png, fileName(data, index, slide, post))
     toast('Saved')
   })
   sheet.querySelector('[data-act="copy"]')!.addEventListener('click', async () => {
@@ -133,7 +149,7 @@ export function openShare(slides: Slide[], index: number, data: Data, onClose: (
     }
   })
   sheet.querySelector('[data-act="native"]')?.addEventListener('click', async () => {
-    const file = new File([await png], fileName(data, index, slide), { type: 'image/png' })
+    const file = new File([await png], fileName(data, index, slide, post), { type: 'image/png' })
     await navigator.share({ files: [file] }).catch(() => {})
   })
   sheet.querySelector('[data-act="post"]')!.addEventListener('click', async () => {
@@ -143,7 +159,7 @@ export function openShare(slides: Slide[], index: number, data: Data, onClose: (
       await copy()
       toast('Image copied. Paste it into your post.')
     } catch {
-      download(await png, fileName(data, index, slide))
+      download(await png, fileName(data, index, slide, post))
       toast('Image saved. Attach it to your post.')
     }
     intent?.focus()

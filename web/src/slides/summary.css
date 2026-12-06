@@ -68,3 +68,33 @@
 .sum-year i.pad {
   background: none;
 }
+
+/* 4:5 post */
+
+.post .sum-title {
+  margin-top: 22px;
+  font-size: 92px;
+}
+
+.post .sum-big {
+  margin-top: 36px;
+  padding-top: 30px;
+}
+
+.post .sum-big .hero {
+  font-size: 250px;
+}
+
+.post .sum-stats {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 32px;
+  margin-top: 48px;
+}
+
+.post .sum-stats dd {
+  font-size: 46px;
+}
+
+.post .sum-year {
+  margin-bottom: 120px;
+}

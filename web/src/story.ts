@@ -13,6 +13,8 @@ export interface Slide {
   ambient: string
   /** Markup of the finished slide. Animations only add motion on top of it. */
   render(d: Data): string
+  /** Optional 4:5 version (1080 × 1350) for feed posts. */
+  post?(d: Data): string
   enter?(el: HTMLElement, d: Data, tl: gsap.core.Timeline): void
   skip?(d: Data): boolean
 }
