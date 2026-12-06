@@ -5,8 +5,21 @@ import './burn.css'
 
 // Common word counts. One token is about three quarters of an English word.
 const WORDS_PER_TOKEN = 0.75
-const HARRY_POTTER_SERIES = 1_084_170
-const WAR_AND_PEACE = 587_287
+const BOOKS: [number, string][] = [
+  [1_084_170, 'Every Harry Potter book'],
+  [587_287, 'War and Peace'],
+  [47_094, 'The Great Gatsby'],
+]
+const WORDS_PER_PAGE = 300
+
+/** "War and Peace, 676 times." or "About 40 pages." */
+function compare(words: number, from: number): string {
+  for (const [size, title] of BOOKS.slice(from)) {
+    const times = Math.floor(words / size)
+    if (times >= 2) return `${title}, ${int(times)} times over.`
+  }
+  return `About ${int(Math.max(1, words / WORDS_PER_PAGE))} pages.`
+}
 
 export const burn: Slide = {
   id: 'burn',
@@ -28,11 +41,11 @@ export const burn: Slide = {
       <div class="burn-facts">
         <div class="burn-fact">
           <span class="label">They read</span>
-          <p>${words(read)} words. <em>Every Harry Potter book, ${int(read / HARRY_POTTER_SERIES)} times over.</em></p>
+          <p>${words(read)} words. <em>${compare(read, 0)}</em></p>
         </div>
         <div class="burn-fact">
           <span class="label">They wrote</span>
-          <p>${words(wrote)} words. <em>War and Peace, ${int(wrote / WAR_AND_PEACE)} times.</em></p>
+          <p>${words(wrote)} words. <em>${compare(wrote, 1)}</em></p>
         </div>
       </div>
       ${foot(d)}`

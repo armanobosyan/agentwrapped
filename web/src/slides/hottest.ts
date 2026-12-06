@@ -22,7 +22,7 @@ export const hottest: Slide = {
     return `
       <p class="kicker">Your hottest day</p>
       <p class="lede hot-lede">It was a ${weekday(b.date)}.</p>
-      <h2 class="hero hot-date">${day(b.date).replace(' ', '<br>')}</h2>
+      <h2 class="hero hot-date" style="font-size:${Math.min(250, Math.floor(888 / (day(b.date).split(' ')[0].length * 0.6)))}px">${day(b.date).replace(' ', '<br>')}</h2>
       <p class="hot-tokens"><span class="num">${short(b.tokens)}</span> tokens in one day</p>
       <div class="hot-stats">${stats.map(([v, l]) => `<div><b class="num">${v}</b><span class="label">${l}</span></div>`).join('')}</div>
       <div class="grow"></div>

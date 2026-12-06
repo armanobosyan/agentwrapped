@@ -16,7 +16,7 @@ export const crew: Slide = {
     const lead = d.agents[0]
     const share = Math.round((lead.tokens / total) * 100)
     const lede = d.agents.length === 1
-      ? `Just you and <em>${lead.name}.</em> All year.`
+      ? `Just you and <em>${lead.name}.</em>`
       : share >= 60
         ? `<em>${lead.name}</em> carried most of the load.`
         : `You split the work across <em>${d.agents.length} agents.</em>`

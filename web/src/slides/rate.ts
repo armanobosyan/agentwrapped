@@ -28,7 +28,7 @@ export const rate: Slide = {
     const estimate = d.estimatedUntil ? `Months up to ${monthName(Number(d.estimatedUntil.slice(5, 7)) - 1)} include estimates from Claude Code's /stats history.` : ''
     return `
       <p class="kicker">Burn rate</p>
-      <p class="lede rate-lede">You kept turning up the heat. ${lede}</p>
+      <p class="lede rate-lede">${growth >= 3 ? 'You kept turning up the heat. ' : ''}${lede}</p>
       <div class="grow"></div>
       <div class="rate-chart">${bars}</div>
       <p class="note rate-note">${estimate}</p>

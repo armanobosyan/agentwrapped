@@ -12,6 +12,7 @@ async function load(): Promise<Data> {
 const app = document.getElementById('app')!
 try {
   const data = await load()
+  document.title = `Agent Wrapped ${data.year}`
   await Promise.all([
     document.fonts.load('800 100px Fraunces'),
     document.fonts.load('italic 400 100px Fraunces'),

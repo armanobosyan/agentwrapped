@@ -71,7 +71,11 @@ function flame(d: Data): string {
   })
   let last = weeks.length - 1
   while (last > 0 && !weeks[last]) last--
-  const data = weeks.slice(0, last + 1)
+  let first = 0
+  while (first < last && !weeks[first]) first++
+  const data = weeks.slice(first, last + 1)
+  const firstDay = Math.max(0, d.days.tokens.findIndex((t, i) => t || d.days.prompts[i]))
+  const startMonth = new Date(d.year, 0, 1 + firstDay).toLocaleString('en-US', { month: 'short' }).toUpperCase()
   const smooth = data.map((_, i) => {
     let sum = 0
     let n = 0
@@ -107,7 +111,7 @@ function flame(d: Data): string {
       <path class="flame-glow" d="${outline}" fill="#ff6a24" filter="url(#${id}b)"/>
       <path class="flame-body" d="${outline}" fill="url(#${id})"/>
       <path class="flame-core" d="${outline}" fill="#fff4da" transform="translate(${cx} ${bottom}) scale(0.42 0.5) translate(${-cx} ${-bottom})" opacity="0.85"/>
-      <text x="${cx + 40}" y="${top + 24}" class="flame-label">JAN</text>
+      <text x="${cx + 40}" y="${top + 24}" class="flame-label">${startMonth}</text>
       <text x="${cx + half + 20}" y="${bottom - 10}" class="flame-label">NOW</text>
     </svg>`
 }

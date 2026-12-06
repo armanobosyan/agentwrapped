@@ -37,6 +37,7 @@ export function mountStory(root: HTMLElement, d: Data, all: Slide[]) {
     <button class="arrow right" aria-label="Next slide">${ICON.right}</button>
     <div class="chrome bottom">
       <button class="pill" data-act="pause" aria-label="Pause">${ICON.pause}</button>
+      <button class="pill" data-act="replay" hidden>${ICON.replay}<span>Replay</span></button>
       <button class="pill primary" data-act="share">${ICON.share}<span>Share this slide</span></button>
       <span class="hint">← → move · space pause</span>
     </div>`
@@ -47,6 +48,7 @@ export function mountStory(root: HTMLElement, d: Data, all: Slide[]) {
   const left = root.querySelector<HTMLButtonElement>('.arrow.left')!
   const right = root.querySelector<HTMLButtonElement>('.arrow.right')!
   const pauseButton = root.querySelector<HTMLButtonElement>('[data-act="pause"]')!
+  const replayButton = root.querySelector<HTMLButtonElement>('[data-act="replay"]')!
 
   let index = -1
   let current: { el: HTMLElement; tl: gsap.core.Timeline } | null = null
@@ -60,10 +62,11 @@ export function mountStory(root: HTMLElement, d: Data, all: Slide[]) {
     const compact = vw < 640
     root.classList.toggle('compact', compact)
     card.classList.toggle('full', compact)
-    const room = compact ? 0 : 84
-    const scale = compact ? Math.min(vw / 1080, vh / 1920) : Math.min((vh - room - 48) / 1920, (vw - 220) / 1080)
+    // Room under the card for the buttons.
+    const room = compact ? 72 : 84
+    const scale = compact ? Math.min(vw / 1080, (vh - room) / 1920) : Math.min((vh - room - 48) / 1920, (vw - 220) / 1080)
     const x = (vw - 1080 * scale) / 2
-    const y = compact ? (vh - 1920 * scale) / 2 : (vh - room - 1920 * scale) / 2 + 12
+    const y = compact ? Math.max(0, (vh - room - 1920 * scale) / 2) : (vh - room - 1920 * scale) / 2 + 12
     card.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
     left.style.left = `${x - 76}px`
     right.style.left = `${x + 1080 * scale + 24}px`
@@ -118,6 +121,8 @@ export function mountStory(root: HTMLElement, d: Data, all: Slide[]) {
     bars.forEach((b, i) => gsap.set(b, { scaleX: i < next ? 1 : 0 }))
     left.disabled = next === 0
     right.disabled = next === slides.length - 1
+    replayButton.hidden = next !== slides.length - 1
+    pauseButton.hidden = next === slides.length - 1
 
     bar?.kill()
     bar = gsap.fromTo(bars[next], { scaleX: 0 }, {
@@ -166,6 +171,7 @@ export function mountStory(root: HTMLElement, d: Data, all: Slide[]) {
   left.addEventListener('click', () => go(index - 1))
   right.addEventListener('click', () => go(index + 1))
   pauseButton.addEventListener('click', () => setPaused(!paused))
+  replayButton.addEventListener('click', () => go(0))
   root.querySelector('[data-act="share"]')!.addEventListener('click', share)
 
   function share() {

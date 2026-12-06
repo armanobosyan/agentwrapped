@@ -21,6 +21,8 @@ export const you: Slide = {
     if (fav && fav.count >= 5) facts.push([fav.count, `times you typed “${escape(fav.name)}”.`])
     if (h.frustrated) facts.push([h.frustrated, 'prompts that said some version of “still not working”.'])
     if (h.swear) facts.push([h.swear, 'times you swore at your agents.'])
+    if (h.questions) facts.push([h.questions, 'questions you asked.'])
+    if (h.longest > 50) facts.push([h.longest, 'words in your longest prompt.'])
     return `
       <p class="kicker">And you?</p>
       <p class="lede you-lede">You sent <span class="accent">${int(h.prompts)}</span> prompts. ${short(h.words)} words${novels >= 1 ? `, about ${novels >= 2 ? `${Math.round(novels)} novels` : 'one novel'}` : ''}.</p>

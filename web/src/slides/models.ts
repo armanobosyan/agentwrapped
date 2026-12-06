@@ -19,7 +19,7 @@ export const models: Slide = {
       .map((m, i) => `
         <li class="${i === 0 ? 'first' : ''}">
           <span class="rank num">${String(i + 1).padStart(2, '0')}</span>
-          <span class="name">${escape(m.name)}</span>
+          <span class="name"${i === 0 ? ` style="font-size:${Math.min(150, Math.floor(600 / (m.name.length * 0.52)))}px"` : ''}>${escape(m.name)}</span>
           <span class="share num">${Math.round((m.tokens / total) * 100)}%</span>
           <span class="meta note">${short(m.tokens)} tokens · ${money(m.cost)} · ${int(m.days)} days</span>
         </li>`)

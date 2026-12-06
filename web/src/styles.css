@@ -190,6 +190,10 @@ button {
   scale: 0.96;
 }
 
+.pill[hidden] {
+  display: none;
+}
+
 .pill.primary {
   background: var(--bone);
   color: var(--soot);
