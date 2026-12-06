@@ -1,0 +1,70 @@
+.sum-title {
+  margin-top: 26px;
+  font-size: 104px;
+  color: var(--h6);
+}
+
+.sum-big {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 3px solid var(--faint);
+}
+
+.sum-big .hero {
+  font-size: 270px;
+  margin-left: -8px;
+}
+
+.sum-unit {
+  font-size: 56px;
+  font-style: italic;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.sum-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 40px;
+  margin-top: 56px;
+}
+
+.sum-stats > div {
+  display: grid;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 2px solid var(--faint);
+}
+
+.sum-stats dd {
+  font-size: 58px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sum-year {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  margin-bottom: 140px;
+}
+
+.sum-year i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: rgba(243, 235, 223, 0.07);
+}
+
+.sum-year i.pad {
+  background: none;
+}

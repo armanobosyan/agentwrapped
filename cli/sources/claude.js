@@ -179,6 +179,8 @@ function addStatsCache(acc, cache) {
   }
 
   for (const d of cache.dailyActivity ?? []) {
-    if (d.date <= cache.lastComputedDate && acc.inYear(noon(d.date))) acc.extraToolCalls += d.toolCallCount || 0
+    if (d.date > cache.lastComputedDate || !acc.inYear(noon(d.date))) continue
+    acc.extraToolCalls += d.toolCallCount || 0
+    if (d.messageCount) acc.seen(noon(d.date))
   }
 }

@@ -1,0 +1,83 @@
+.par-hero {
+  font-size: 420px;
+  margin: 10px 0 0 -16px;
+}
+
+.par-unit {
+  font-size: 88px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-top: -10px;
+}
+
+.par-lede {
+  margin-top: 48px;
+  font-size: 54px;
+}
+
+.lanes {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin-top: 56px;
+}
+
+.lane {
+  position: relative;
+  height: 22px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.lane i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 11px;
+  background: var(--ink);
+}
+
+.now {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  bottom: -16px;
+  width: 4px;
+  border-radius: 2px;
+  background: #fff6e6;
+  box-shadow: 0 0 24px 6px rgba(255, 246, 230, 0.7);
+}
+
+.lane-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  font-size: 20px;
+}
+
+.par-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 40px;
+  margin-bottom: 140px;
+}
+
+.par-facts > div {
+  display: grid;
+  gap: 6px;
+  padding-top: 18px;
+  border-top: 3px solid var(--faint);
+}
+
+.par-facts .wide {
+  grid-column: 1 / -1;
+}
+
+.par-facts b {
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}

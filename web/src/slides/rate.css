@@ -1,0 +1,55 @@
+.rate-lede {
+  margin-top: 28px;
+}
+
+.rate-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 900px;
+}
+
+.rate-chart .m {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+
+.rate-chart i {
+  display: block;
+  position: relative;
+  width: 100%;
+  border-radius: 10px 10px 3px 3px;
+}
+
+.rate-chart span {
+  position: absolute;
+  top: 100%;
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.rate-chart b {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  margin-bottom: 16px;
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.rate-note {
+  margin: 80px 0 120px;
+  min-height: 1.5em;
+}

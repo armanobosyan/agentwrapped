@@ -1,0 +1,87 @@
+.bill-lede {
+  margin-top: 28px;
+  max-width: 760px;
+}
+
+.bill-hero {
+  margin: 36px 0 0 -8px;
+  color: #ffd27f;
+  filter: drop-shadow(0 0 60px rgba(255, 140, 50, 0.4));
+}
+
+.bill-note {
+  margin-top: 30px;
+}
+
+.receipt {
+  position: relative;
+  margin: 0 8px 150px;
+  padding: 48px 52px 40px;
+  background: #f7f0e4;
+  color: #1b120d;
+  font-family: var(--mono);
+  font-size: 27px;
+  line-height: 1.55;
+  transform: rotate(-1.6deg);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+  /* Torn bottom edge. */
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 28px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 28px 100%;
+  padding-bottom: 64px;
+}
+
+.r-head {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+}
+
+.r-rule {
+  border-top: 3px dashed rgba(27, 18, 13, 0.35);
+  margin: 22px 0;
+}
+
+.r-row {
+  display: grid;
+  grid-template-columns: 1fr 150px 210px;
+  gap: 12px;
+}
+
+.r-row span:nth-child(2),
+.r-row span:nth-child(3) {
+  text-align: right;
+}
+
+.r-row span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.r-total {
+  font-weight: 800;
+  font-size: 32px;
+}
+
+.r-small {
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: rgba(27, 18, 13, 0.6);
+  line-height: 1.6;
+}
+
+.r-barcode {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 3px;
+  height: 64px;
+  margin-top: 26px;
+}
+
+.r-barcode i {
+  background: #1b120d;
+  flex: none;
+}

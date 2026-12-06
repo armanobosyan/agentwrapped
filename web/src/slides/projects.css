@@ -1,0 +1,56 @@
+.projects-lede {
+  margin-top: 28px;
+}
+
+.projects {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 46px;
+  margin-bottom: 140px;
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: start;
+}
+
+.projects .rank {
+  font-family: var(--mono);
+  font-size: 28px;
+  color: var(--muted);
+  padding-top: 26px;
+}
+
+.projects .name {
+  display: block;
+  font-size: 78px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.projects li:first-child .name {
+  font-size: 110px;
+  font-weight: 800;
+  font-variation-settings: 'SOFT' 100;
+}
+
+.projects .track {
+  height: 12px;
+  border-radius: 6px;
+  margin: 18px 0 14px;
+  background: var(--faint);
+  overflow: hidden;
+}
+
+.projects .track i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--accent);
+}

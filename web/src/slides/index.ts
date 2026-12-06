@@ -1,0 +1,18 @@
+import type { Slide } from '../story'
+import { bill } from './bill'
+import { burn } from './burn'
+import { crew } from './crew'
+import { hottest } from './hottest'
+import { hours } from './hours'
+import { intro } from './intro'
+import { models } from './models'
+import { parallel } from './parallel'
+import { persona } from './persona'
+import { projects } from './projects'
+import { rate } from './rate'
+import { summary } from './summary'
+import { tools } from './tools'
+import { year } from './year'
+import { you } from './you'
+
+export const slides: Slide[] = [intro, burn, bill, year, hottest, rate, hours, crew, models, projects, tools, parallel, you, persona, summary]

@@ -15,7 +15,7 @@ import { collectPi, piFiles } from './sources/pi.js'
 const HELP = `
   agentwrapped: your year with AI coding agents, wrapped.
 
-  Usage: npx agentwrapped [options]
+  Usage: npx agent-wrapped [options]
 
   --year <yyyy>   Year to wrap (default: this year)
   --out <file>    Where to save the page (default: a temp folder)

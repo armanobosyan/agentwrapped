@@ -1,0 +1,201 @@
+import { gsap } from 'gsap'
+import { ICON } from './icons'
+import { openShare } from './share'
+import type { Data } from './types'
+
+export interface Slide {
+  id: string
+  /** Background class: furnace, molten, paper, oxblood or whitehot. */
+  theme: string
+  /** Seconds on screen before moving on. */
+  duration: number
+  /** Light around the card on large screens. */
+  ambient: string
+  /** Markup of the finished slide. Animations only add motion on top of it. */
+  render(d: Data): string
+  enter?(el: HTMLElement, d: Data, tl: gsap.core.Timeline): void
+  skip?(d: Data): boolean
+}
+
+// `?at=3` opens on the fourth slide; `?still` shows finished slides without motion or timers.
+const params = new URLSearchParams(location.search)
+const still = params.has('still')
+const reducedMotion = still || matchMedia('(prefers-reduced-motion: reduce)').matches
+const HOLD_MS = 220
+
+export function mountStory(root: HTMLElement, d: Data, all: Slide[]) {
+  const slides = all.filter((s) => !s.skip?.(d))
+  root.innerHTML = `
+    <div class="ambient"></div>
+    <div class="viewport">
+      <div class="card">
+        <div class="slides"></div>
+        <div class="progress">${slides.map(() => '<i><b></b></i>').join('')}</div>
+      </div>
+    </div>
+    <button class="arrow left" aria-label="Previous slide">${ICON.left}</button>
+    <button class="arrow right" aria-label="Next slide">${ICON.right}</button>
+    <div class="chrome bottom">
+      <button class="pill" data-act="pause" aria-label="Pause">${ICON.pause}</button>
+      <button class="pill primary" data-act="share">${ICON.share}<span>Share this slide</span></button>
+      <span class="hint">← → move · space pause</span>
+    </div>`
+
+  const card = root.querySelector<HTMLElement>('.card')!
+  const stack = root.querySelector<HTMLElement>('.slides')!
+  const bars = [...root.querySelectorAll<HTMLElement>('.progress b')]
+  const left = root.querySelector<HTMLButtonElement>('.arrow.left')!
+  const right = root.querySelector<HTMLButtonElement>('.arrow.right')!
+  const pauseButton = root.querySelector<HTMLButtonElement>('[data-act="pause"]')!
+
+  let index = -1
+  let current: { el: HTMLElement; tl: gsap.core.Timeline } | null = null
+  let bar: gsap.core.Tween | null = null
+  let paused = false
+  let hiddenPause = false
+
+  function fit() {
+    const vw = innerWidth
+    const vh = innerHeight
+    const compact = vw < 640
+    root.classList.toggle('compact', compact)
+    card.classList.toggle('full', compact)
+    const room = compact ? 0 : 84
+    const scale = compact ? Math.min(vw / 1080, vh / 1920) : Math.min((vh - room - 48) / 1920, (vw - 220) / 1080)
+    const x = (vw - 1080 * scale) / 2
+    const y = compact ? (vh - 1920 * scale) / 2 : (vh - room - 1920 * scale) / 2 + 12
+    card.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
+    left.style.left = `${x - 76}px`
+    right.style.left = `${x + 1080 * scale + 24}px`
+  }
+
+  function setPaused(value: boolean) {
+    paused = value
+    if (value) {
+      bar?.pause()
+      current?.tl.pause()
+    } else {
+      bar?.resume()
+      current?.tl.resume()
+    }
+    pauseButton.innerHTML = value ? ICON.play : ICON.pause
+    pauseButton.setAttribute('aria-label', value ? 'Play' : 'Pause')
+  }
+
+  function go(next: number) {
+    if (next < 0 || next >= slides.length || next === index) return
+    const forward = next > index
+    const slide = slides[next]
+    const previous = current
+
+    // Drop anything older than the slide we are leaving.
+    for (const el of [...stack.children]) if (el !== previous?.el) el.remove()
+
+    const el = document.createElement('section')
+    el.className = `slide ${slide.theme}`
+    el.innerHTML = slide.render(d)
+    stack.append(el)
+    card.style.setProperty('--ink', getComputedStyle(el).getPropertyValue('--ink'))
+    document.documentElement.style.setProperty('--ambient', slide.ambient)
+
+    const tl = gsap.timeline({ paused: true })
+    if (!reducedMotion) {
+      if (previous) {
+        tl.fromTo(el, { clipPath: forward ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.85, ease: 'expo.inOut' }, 0)
+        tl.to(previous.el, { y: forward ? -160 : 160, duration: 0.85, ease: 'expo.inOut' }, 0)
+      }
+      const inner = gsap.timeline()
+      slide.enter?.(el, d, inner)
+      tl.add(inner, previous ? 0.45 : 0.1)
+    }
+    tl.call(() => {
+      previous?.tl.kill()
+      previous?.el.remove()
+    }, [], reducedMotion ? 0 : 0.9)
+
+    current = { el, tl }
+    index = next
+    bars.forEach((b, i) => gsap.set(b, { scaleX: i < next ? 1 : 0 }))
+    left.disabled = next === 0
+    right.disabled = next === slides.length - 1
+
+    bar?.kill()
+    bar = gsap.fromTo(bars[next], { scaleX: 0 }, {
+      scaleX: 1,
+      duration: slide.duration,
+      ease: 'none',
+      onComplete: () => go(index + 1),
+    })
+    tl.play()
+    if (paused) {
+      bar.pause()
+      tl.pause()
+    }
+  }
+
+  // Tap the left third to go back, the rest to go on. Hold anywhere to pause.
+  let holdTimer = 0
+  let held = false
+  card.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return
+    held = false
+    holdTimer = window.setTimeout(() => {
+      held = true
+      if (!paused) {
+        bar?.pause()
+        current?.tl.pause()
+      }
+    }, HOLD_MS)
+  })
+  card.addEventListener('pointerup', (e) => {
+    clearTimeout(holdTimer)
+    if (held) {
+      if (!paused) {
+        bar?.resume()
+        current?.tl.resume()
+      }
+      return
+    }
+    const rect = card.getBoundingClientRect()
+    if (e.clientX - rect.left < rect.width * 0.32) go(index - 1)
+    else go(index + 1)
+  })
+  card.addEventListener('pointercancel', () => clearTimeout(holdTimer))
+  card.addEventListener('contextmenu', (e) => e.preventDefault())
+
+  left.addEventListener('click', () => go(index - 1))
+  right.addEventListener('click', () => go(index + 1))
+  pauseButton.addEventListener('click', () => setPaused(!paused))
+  root.querySelector('[data-act="share"]')!.addEventListener('click', share)
+
+  function share() {
+    const wasPaused = paused
+    setPaused(true)
+    openShare(slides, index, d, () => setPaused(wasPaused))
+  }
+
+  addEventListener('keydown', (e) => {
+    if (document.querySelector('.sheet')) return
+    if (e.key === 'ArrowRight') go(index + 1)
+    else if (e.key === 'ArrowLeft') go(index - 1)
+    else if (e.key === ' ') {
+      e.preventDefault()
+      setPaused(!paused)
+    } else if (e.key === 's') share()
+  })
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !paused) {
+      hiddenPause = true
+      setPaused(true)
+    } else if (!document.hidden && hiddenPause) {
+      hiddenPause = false
+      setPaused(false)
+    }
+  })
+
+  addEventListener('resize', fit)
+  fit()
+  if (still) setPaused(true)
+  go(Math.min(slides.length - 1, Math.max(0, Number(params.get('at')) || 0)))
+}

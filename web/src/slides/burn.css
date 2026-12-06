@@ -1,0 +1,49 @@
+.burn-lede {
+  margin-top: 28px;
+  max-width: 780px;
+}
+
+.burn-hero {
+  font-size: 400px;
+  margin: 40px 0 0 -14px;
+  color: var(--h6);
+  filter: drop-shadow(0 0 70px rgba(255, 106, 36, 0.5));
+}
+
+.burn-unit {
+  font-size: 108px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-top: 8px;
+  font-variation-settings: 'WONK' 1;
+}
+
+.burn-exact {
+  margin-top: 36px;
+}
+
+.burn-facts {
+  display: grid;
+  gap: 44px;
+  margin-bottom: 130px;
+}
+
+.burn-fact {
+  display: grid;
+  gap: 14px;
+  padding-top: 28px;
+  border-top: 2px solid var(--faint);
+}
+
+.burn-fact p {
+  font-size: 50px;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.burn-fact em {
+  color: var(--muted);
+}

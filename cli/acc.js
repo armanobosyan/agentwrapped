@@ -33,6 +33,7 @@ class Acc {
       cost: 0,
       prompts: 0,
       lines: 0,
+      seen: false, // activity known from a daily count without details
       exact: false, // tokens from full transcripts
       cached: false, // tokens from a daily total in Claude Code's stats cache
       estimated: false, // tokens spread from an all-time total
@@ -202,6 +203,11 @@ class Acc {
     if (this.inYear(ts)) this.human.interrupts++
   }
 
+  /** The person was active on this day, but there are no details. */
+  seen(ts) {
+    if (this.inYear(ts)) this.days[this.dayIndex(ts)].seen = true
+  }
+
   summary() {
     const { year, days } = this
     const date = (i) => new Date(Date.UTC(year, 0, 1) + i * DAY).toISOString().slice(0, 10)
@@ -213,7 +219,7 @@ class Acc {
     const top = (map, n, key = 'count') =>
       [...map].sort((a, b) => b[1] - a[1]).slice(0, n).map(([name, value]) => ({ name, [key]: value }))
 
-    const active = days.map((d) => d.prompts > 0 || d.tokens > 0 || d.sessions.size > 0)
+    const active = days.map((d) => d.seen || d.prompts > 0 || d.tokens > 0 || d.sessions.size > 0)
     const activeIdx = active.flatMap((on, i) => (on ? [i] : []))
 
     // Streaks of consecutive active days.
@@ -229,6 +235,7 @@ class Acc {
 
     // Active minutes per session, the longest unbroken stretch, and the most sessions at once.
     const edges = []
+    const segments = []
     const totals = []
     let stretch = null
     for (const s of this.sessions.values()) {
@@ -241,6 +248,7 @@ class Acc {
         const length = prev + 1 - start
         total += length
         edges.push([start, 1], [prev + 1, -1])
+        segments.push([start, prev + 1])
         if (length > (stretch?.minutes ?? 0)) stretch = { minutes: length, start, project: s.project, agent: s.agent }
       }
       for (const m of minutes.slice(1)) {
@@ -260,6 +268,12 @@ class Acc {
       running += step
       if (running > peak.count) peak = { count: running, at: minute * 60_000 }
     }
+    // Lanes: each session running at the peak, in minutes before (-) and after (+) it, within 4 hours.
+    const peakMinute = peak.at / 60_000
+    const lanes = segments
+      .filter(([s, e]) => s <= peakMinute && peakMinute < e)
+      .map(([s, e]) => [Math.max(-240, s - peakMinute), Math.min(240, e - peakMinute)])
+      .sort((a, b) => a[0] - b[0])
     const sessionCount = this.sessions.size
 
     // Biggest days: days with a known daily total, not days spread from an all-time total.
@@ -355,7 +369,7 @@ class Acc {
           project: stretch.project,
           agent: AGENT_NAMES[stretch.agent] ?? stretch.agent,
         },
-        peak: { count: peak.count, at: peak.at && new Date(peak.at).toISOString() },
+        peak: { count: peak.count, at: peak.at && new Date(peak.at).toISOString(), lanes },
       },
       human: {
         prompts: h.prompts,
