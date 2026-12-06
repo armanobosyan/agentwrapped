@@ -1,0 +1,13 @@
+{
+  "name": "agentwrapped",
+  "version": "0.1.0",
+  "description": "Your year with AI coding agents, wrapped.",
+  "type": "module",
+  "bin": { "agentwrapped": "cli/index.js" },
+  "engines": { "node": ">=22.15" },
+  "files": ["cli", "dist"],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "license": "MIT"
+}
