@@ -1,9 +1,9 @@
 .intro-year {
-  font-size: 640px;
+  font-size: 600px;
   line-height: 0.8;
-  letter-spacing: -0.06em;
-  margin: 0 0 72px -30px;
-  filter: drop-shadow(0 0 80px rgba(255, 106, 36, 0.35));
+  letter-spacing: -0.065em;
+  margin: 10px 0 70px -26px;
+  text-shadow: 0 26px 0 rgba(20, 17, 24, 0.28);
 }
 
 .intro-row {
@@ -11,36 +11,38 @@
 }
 
 .intro-row + .intro-row {
-  margin-top: -40px;
+  margin-top: -36px;
 }
 
 .intro-year .mask {
-  padding: 0.06em 0.12em 0 0;
-  margin-right: -0.12em;
+  padding: 0.06em 0.12em 0.1em 0;
+  margin: 0 -0.12em -0.1em 0;
 }
 
+/* The digits inflate from thin and sharp to black and round. */
 .intro-year .digit {
   display: block;
-  --soft: 100;
-  font-variation-settings: 'SOFT' var(--soft), 'WONK' 0;
+  --wght: 900;
+  --rond: 100;
+  font-variation-settings: 'wght' var(--wght), 'ROND' var(--rond);
 }
 
 .intro-lede {
-  max-width: 860px;
-  margin-bottom: 48px;
+  max-width: 880px;
+  margin-bottom: 44px;
+}
+
+.intro-crew {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 14px;
+  margin-bottom: 30px;
+}
+
+.intro-crew .sticker:nth-child(even) {
+  --r: 4deg;
 }
 
 .intro-note {
   margin-bottom: 120px;
-}
-
-.intro-glow {
-  position: absolute;
-  left: -20%;
-  right: -20%;
-  bottom: -38%;
-  height: 80%;
-  background: radial-gradient(closest-side, rgba(255, 120, 40, 0.7), rgba(214, 63, 18, 0.25) 55%, transparent);
-  transform-origin: 50% 100%;
-  z-index: 0;
 }

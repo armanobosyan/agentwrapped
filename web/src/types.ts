@@ -1,5 +1,7 @@
 // The yearly summary written by the CLI (cli/acc.js `summary()` plus the persona).
 
+export type PersonaId = 'whale' | 'swarm' | 'lockedin' | 'golden' | 'goblin' | 'shipper' | 'backseat' | 'yapper' | 'dry' | 'nodaysoff'
+
 export interface Named {
   name: string
   count: number
@@ -79,7 +81,7 @@ export interface Data {
     favorite: Named[]
     latest: { time: string; date: string } | null
   }
-  persona: { time: 'dawn' | 'day' | 'dusk' | 'midnight'; style: string; traits: string[] }
+  persona: { type: PersonaId; time: 'dawn' | 'day' | 'dusk' | 'midnight'; traits: PersonaId[] }
 }
 
 declare global {

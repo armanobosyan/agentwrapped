@@ -23,16 +23,15 @@ function compare(words: number, from: number): string {
 
 export const burn: Slide = {
   id: 'burn',
-  theme: 'furnace',
+  theme: 'lime',
   duration: 9,
-  ambient: '#ff6a24',
   render: (d) => {
     const t = d.totals
     const [value, unit] = words(t.tokens).split(' ')
     const read = (t.input + t.cacheRead + t.cacheWrite) * WORDS_PER_TOKEN
     const wrote = t.output * WORDS_PER_TOKEN
     return `
-      <p class="kicker">Tokens burned</p>
+      <p class="kicker">tokens burned</p>
       <p class="lede burn-lede">This year your agents went through</p>
       <div class="hero burn-hero">${odometer(value)}</div>
       <p class="burn-unit">${unit ?? ''} tokens</p>
@@ -55,6 +54,6 @@ export const burn: Slide = {
     roll(tl, el.querySelector('.burn-hero')!, 0.25, 2.4)
     rise(tl, [el.querySelector('.burn-unit'), el.querySelector('.burn-exact')], 0.9)
     rise(tl, el.querySelectorAll('.burn-fact'), 2.2, 0.35)
-    rise(tl, [el.querySelector('.kicker'), el.querySelector('.foot')], 0.2)
+    rise(tl, [el.querySelector('.foot')], 0.2)
   },
 }

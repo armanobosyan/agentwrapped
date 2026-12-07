@@ -1,100 +1,377 @@
-.sum-title {
-  margin-top: 26px;
-  font-size: 104px;
-  color: var(--h6);
-}
-
-.sum-big {
+.slide > .sm {
+  position: absolute;
+  inset: 0;
   display: flex;
-  align-items: baseline;
-  gap: 24px;
-  margin-top: 56px;
-  padding-top: 40px;
-  border-top: 3px solid var(--faint);
+  flex-direction: column;
+  gap: 26px;
+  --heat: var(--ink);
+  --heat-top: var(--me);
 }
 
-.sum-big .hero {
-  font-size: 270px;
-  margin-left: -8px;
+.sm-story {
+  padding: 112px 64px 56px;
+  gap: 32px;
 }
 
-.sum-unit {
-  font-size: 56px;
-  font-style: italic;
-  line-height: 1;
+.sm-square {
+  padding: 56px 56px 44px;
+  gap: 20px;
+}
+
+.slide > .sm-wide {
+  padding: 64px 72px 52px;
+  display: grid;
+  grid-template-columns: 600px 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 'head grid' 'head models' 'head year' 'foot foot';
+  column-gap: 64px;
+  row-gap: 24px;
+}
+
+/* Who: the creature as an avatar, and the persona name. */
+
+.sm-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.sm-avatar {
+  flex: none;
+  width: 260px;
+  height: 260px;
+  border-radius: 72px;
+  border: 9px solid #fff;
+  background: color-mix(in srgb, var(--me) 26%, #fff);
+  box-shadow: 0 20px 44px rgba(20, 17, 24, 0.28);
+  transform: rotate(-4deg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.sm-avatar .creature {
+  width: 116%;
+  height: 116%;
+  margin-top: 16%;
+  overflow: visible;
+}
+
+.sm-kicker {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--muted);
 }
 
-.sum-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px 40px;
-  margin-top: 56px;
+.sm-name {
+  margin-top: 6px;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
-.sum-stats > div {
-  display: grid;
-  gap: 8px;
-  padding-top: 18px;
-  border-top: 2px solid var(--faint);
+/* The persona line, said by the creature in a chat bubble. */
+.sm-say {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 26px 38px 30px;
+  border-radius: 46px;
+  background: #fff;
+  color: var(--c-ink);
+  font-size: 42px;
+  font-weight: 760;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
+  box-shadow: 0 16px 36px -14px rgba(20, 17, 24, 0.35);
+  transform-origin: 60px 0;
 }
 
-.sum-stats dd {
-  font-size: 58px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  margin: 0;
-  white-space: nowrap;
+.sm-say::before {
+  content: '';
+  position: absolute;
+  left: 64px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border-radius: 6px 0 0 0;
+  transform: skewX(28deg) rotate(8deg);
+}
+
+.sm-time {
+  position: absolute;
+  right: -10px;
+  top: -34px;
+  --s: #fff;
+  --r: 6deg;
+  font-size: 30px;
+}
+
+/* Tiles */
+
+.sm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 540px 320px;
+  gap: 24px;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  border-radius: 52px;
+  padding: 34px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  color: var(--c-ink);
+  box-shadow: 0 16px 36px -14px rgba(20, 17, 24, 0.35);
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.sum-year {
+.tile-label {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  opacity: 0.6;
+}
+
+.tile-value {
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.t-tokens {
+  grid-column: span 2;
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.t-tokens .tile-value {
+  order: 2;
+}
+
+.t-tokens .tile-label {
+  order: 1;
+}
+
+.sm-bars {
+  order: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 90px;
+  margin-top: 20px;
+}
+
+.sm-bars i {
+  flex: 1;
+  border-radius: 6px;
+  background: var(--me);
+}
+
+.t-streak {
+  background: var(--me);
+  color: var(--me-ink);
+  box-shadow:
+    inset 0 -12px 0 rgba(0, 0, 0, 0.1),
+    inset 0 10px 22px rgba(255, 255, 255, 0.45),
+    0 16px 36px -14px rgba(20, 17, 24, 0.35);
+}
+
+.t-streak .tile-value {
+  order: 2;
+}
+
+.t-streak .tile-label {
+  order: 3;
+  opacity: 0.8;
+  margin-top: -40px;
+}
+
+.sm-week {
+  order: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.sm-week i {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px currentColor;
+  opacity: 0.45;
+}
+
+.sm-week i.on {
+  background: currentColor;
+  opacity: 1;
+}
+
+/* Models */
+
+.sm-models {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sm-models-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.sm-models-head .tile-label {
+  opacity: 0.7;
+}
+
+.sm-models-head b {
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.sm-mix {
+  display: flex;
+  gap: 5px;
+  height: 40px;
+}
+
+.sm-mix i {
+  min-width: 8px;
+  border-radius: 12px;
+}
+
+.sm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.sm-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sm-legend i {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px rgba(20, 17, 24, 0.15);
+}
+
+/* The year */
+
+.sm-year {
   display: grid;
-  grid-template-rows: repeat(7, 1fr);
+  grid-template-rows: repeat(7, auto);
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: 4px;
-  margin-bottom: 140px;
+  gap: 5px;
 }
 
-.sum-year i {
+.sm-year i {
   aspect-ratio: 1;
-  border-radius: 3px;
-  background: rgba(243, 235, 223, 0.07);
+  border-radius: 4px;
 }
 
-.sum-year i.pad {
-  background: none;
+.sm-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--muted);
 }
 
-/* 4:5 post */
+/* Square: no model bar, smaller numbers. */
 
-.post .sum-title {
-  margin-top: 22px;
-  font-size: 92px;
+.sm-square .sm-avatar {
+  width: 210px;
+  height: 210px;
+  border-radius: 60px;
 }
 
-.post .sum-big {
-  margin-top: 36px;
-  padding-top: 30px;
+.sm-square .sm-grid {
+  grid-template-rows: 330px 196px;
+  gap: 18px;
 }
 
-.post .sum-big .hero {
-  font-size: 250px;
+.sm-square .sm-bars {
+  height: 54px;
 }
 
-.post .sum-stats {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px 32px;
-  margin-top: 48px;
+.sm-square .t-streak .tile-label {
+  margin-top: -24px;
 }
 
-.post .sum-stats dd {
-  font-size: 46px;
+.sm-square .sm-year {
+  gap: 4px;
 }
 
-.post .sum-year {
-  margin-bottom: 120px;
+/* Wide: who on the left, numbers on the right. */
+
+.sm-wide .sm-head {
+  grid-area: head;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 44px;
+}
+
+.sm-wide .sm-say {
+  margin-top: 40px;
+  font-size: 36px;
+}
+
+.sm-wide .sm-avatar {
+  width: 380px;
+  height: 380px;
+  border-radius: 96px;
+}
+
+.sm-wide .sm-time {
+  top: 40px;
+  right: auto;
+  left: 330px;
+}
+
+.sm-wide .sm-grid {
+  grid-area: grid;
+  grid-template-rows: 330px 200px;
+}
+
+.sm-wide .sm-bars {
+  height: 56px;
+}
+
+.sm-wide .t-streak .tile-label {
+  margin-top: -26px;
+}
+
+.sm-wide .sm-models {
+  grid-area: models;
+}
+
+.sm-wide .sm-year {
+  grid-area: year;
+  align-self: end;
+  gap: 4px;
+}
+
+.sm-wide .sm-foot {
+  grid-area: foot;
 }

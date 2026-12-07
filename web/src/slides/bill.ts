@@ -5,9 +5,8 @@ import './bill.css'
 
 export const bill: Slide = {
   id: 'bill',
-  theme: 'oxblood',
+  theme: 'red',
   duration: 9,
-  ambient: '#93200f',
   skip: (d) => d.totals.cost < 1,
   render: (d) => {
     const t = d.totals
@@ -24,7 +23,7 @@ export const bill: Slide = {
     const row = (name: string, tokens: string, price: string) =>
       `<div class="r-row"><span>${escape(name)}</span><span>${tokens}</span><span>${price}</span></div>`
     return `
-      <p class="kicker">The bill</p>
+      <p class="kicker">the bill</p>
       <p class="lede bill-lede">At API prices, your year would cost</p>
       <div class="hero bill-hero" style="font-size:${Math.min(300, Math.floor(1500 / cost.length))}px">${odometer(cost)}</div>
       <p class="note bill-note">${money(t.cost / Math.max(1, t.activeDays))} for every day you showed up</p>
@@ -45,7 +44,7 @@ export const bill: Slide = {
   enter(el, _d, tl) {
     reveal(tl, el.querySelector('.bill-lede'), 0)
     roll(tl, el.querySelector('.bill-hero')!, 0.2, 2.2)
-    rise(tl, [el.querySelector('.bill-note'), el.querySelector('.kicker')], 0.8)
+    rise(tl, [el.querySelector('.bill-note')], 0.8)
     const receipt = el.querySelector('.receipt')!
     tl.from(receipt, { yPercent: 70, rotation: 3, duration: 1.6, ease: 'expo.out' }, 1.2)
     tl.from(receipt, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.6, ease: 'expo.out' }, 1.2)

@@ -5,9 +5,8 @@ import './parallel.css'
 
 export const parallel: Slide = {
   id: 'parallel',
-  theme: 'molten',
+  theme: 'sky',
   duration: 8,
-  ambient: '#ff5b1f',
   skip: (d) => d.sessions.peak.count < 2,
   render: (d) => {
     const peak = d.sessions.peak
@@ -21,7 +20,7 @@ export const parallel: Slide = {
       .join('')
     const s = d.sessions.longestStretch
     return `
-      <p class="kicker">Multitasking</p>
+      <p class="kicker">multitasking</p>
       <div class="hero par-hero num">${peak.count}</div>
       <p class="par-unit">agents at once</p>
       <p class="lede par-lede">${when}, you had ${peak.count} sessions working at the same time.</p>
@@ -42,6 +41,6 @@ export const parallel: Slide = {
     reveal(tl, el.querySelector('.par-lede'), 0.5)
     tl.from(el.querySelectorAll('.lane i'), { scaleX: 0, transformOrigin: '0 50%', duration: 1.6, ease: 'expo.out', stagger: 0.09 }, 0.8)
     tl.from(el.querySelector('.now'), { opacity: 0, scaleY: 0, duration: 0.8, ease: 'expo.out' }, 1.8)
-    rise(tl, [...el.querySelectorAll('.par-facts > div'), el.querySelector('.kicker'), el.querySelector('.foot')], 1.6)
+    rise(tl, [...el.querySelectorAll('.par-facts > div'), el.querySelector('.foot')], 1.6)
   },
 }

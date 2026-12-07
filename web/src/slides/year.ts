@@ -1,5 +1,5 @@
 import { dayShort, int } from '../format'
-import { HEAT, foot, heatLevels, reveal, rise } from '../fx'
+import { foot, heat, heatLevels, reveal, rise } from '../fx'
 import type { Slide } from '../story'
 import './year.css'
 
@@ -7,9 +7,9 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export const year: Slide = {
   id: 'year',
-  theme: 'furnace',
+  theme: 'ink',
+  style: () => '--heat:#d2f53c',
   duration: 9,
-  ambient: '#d63f12',
   render: (d) => {
     // Days with prompts but no token data still count as warm.
     const values = d.days.tokens.map((t, i) => t || (d.days.prompts[i] ? 1 : 0))
@@ -24,7 +24,7 @@ export const year: Slide = {
       for (let day = 0; day < length; day++) {
         const level = levels[start + day]
         const future = new Date(d.year, m, day + 1) > today
-        const style = level ? ` style="background:${HEAT[level]}"` : ''
+        const style = level ? ` style="background:${heat(level)}"` : ''
         cells.push(`<i class="${future ? 'future' : level ? `lv${level}` : 'off'}"${style}></i>`)
       }
       return `<div class="month"><span class="label">${name}</span><div class="days">${cells.join('')}</div></div>`
@@ -37,10 +37,10 @@ export const year: Slide = {
         : `Your longest streak: <span class="accent">${int(s.days)}</span> days, ${dayShort(s.from!)} to ${dayShort(s.to!)}.`
       : ''
     return `
-      <p class="kicker">Your year in heat</p>
+      <p class="kicker">your year</p>
       <p class="lede year-lede">You showed up on <span class="accent">${int(d.totals.activeDays)}</span> days. ${line}</p>
       <div class="calendar">${months.join('')}</div>
-      <div class="legend label"><span>Cold</span>${HEAT.slice(1).map((c) => `<i style="background:${c}"></i>`).join('')}<span>White-hot</span></div>
+      <div class="legend label"><span>Less</span>${[1, 2, 3, 4, 5, 6, 7].map((l) => `<i style="background:${heat(l)}"></i>`).join('')}<span>More</span></div>
       ${foot(d)}`
   },
   enter(el, _d, tl) {
@@ -49,11 +49,10 @@ export const year: Slide = {
     tl.from(el.querySelectorAll('.days i:not(.pad)'), {
       scale: 0.2,
       opacity: 0,
-      backgroundColor: HEAT[7],
       duration: 0.7,
       ease: 'expo.out',
       stagger: 0.007,
     }, 0.4)
-    rise(tl, [el.querySelector('.legend'), el.querySelector('.kicker'), el.querySelector('.foot')], 1.6)
+    rise(tl, [el.querySelector('.legend'), el.querySelector('.foot')], 1.6)
   },
 }

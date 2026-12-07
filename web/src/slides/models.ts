@@ -5,9 +5,8 @@ import './models.css'
 
 export const models: Slide = {
   id: 'models',
-  theme: 'whitehot',
+  theme: 'blue',
   duration: 8,
-  ambient: '#ffd98a',
   skip: (d) => !d.models.length,
   render: (d) => {
     const top = d.models.slice(0, 5)
@@ -25,7 +24,7 @@ export const models: Slide = {
         </li>`)
       .join('')
     return `
-      <p class="kicker">Your models</p>
+      <p class="kicker">your models</p>
       <p class="lede models-lede">${lede}</p>
       <div class="grow"></div>
       <ol class="board">${rows}</ol>
@@ -35,6 +34,6 @@ export const models: Slide = {
     reveal(tl, el.querySelector('.models-lede'), 0)
     const items = el.querySelectorAll('.board li')
     tl.from(items, { yPercent: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12 }, 0.5)
-    rise(tl, [el.querySelector('.kicker'), el.querySelector('.foot')], 0.8)
+    rise(tl, [el.querySelector('.foot')], 0.8)
   },
 }

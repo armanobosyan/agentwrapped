@@ -4,12 +4,9 @@ import type { Data } from './types'
 
 gsap.registerPlugin(SplitText)
 
-export const HEAT = ['#2a1712', '#551510', '#93200f', '#d63f12', '#ff6a24', '#ffa43d', '#ffd98a', '#fff6e6']
-
 /**
  * Heat levels 1-6 split the non-zero values into equal-sized groups (quantiles), so a few huge
- * days do not wash out the rest. Level 7 (white-hot) is kept for the top `hottest` values.
- * Zero stays 0.
+ * days do not wash out the rest. Level 7 is kept for the top `hottest` values. Zero stays 0.
  */
 export function heatLevels(values: number[], hottest = 0): number[] {
   const nonZero = values.filter((v) => v > 0).sort((a, b) => a - b)
@@ -24,6 +21,13 @@ export function heatLevels(values: number[], hottest = 0): number[] {
     for (const edge of edges) if (v > edge) level++
     return level
   })
+}
+
+/** The color for a heat level: the slide's `--heat` color at rising strength, and `--heat-top` for level 7. */
+export function heat(level: number): string {
+  if (!level) return 'var(--faint)'
+  if (level >= 7) return 'var(--heat-top, #fff)'
+  return `color-mix(in oklab, var(--heat) ${Math.round(24 + ((level - 1) / 5) * 76)}%, var(--bg))`
 }
 
 /** An odometer: each digit is a column that rolls to its value. The markup rests on the final value. */
@@ -65,9 +69,19 @@ export function count(tl: gsap.core.Timeline, el: Element | null, to: number, fo
   tl.fromTo(state, { v: 0 }, { v: to, duration, ease: 'expo.out', onUpdate: () => void (el.textContent = format(state.v)) }, at)
 }
 
-/** Footer on every slide: how to make your own, and the year's twelve months as heat squares. */
+/** Pops in from small with a springy overshoot. */
+export function pop(tl: gsap.core.Timeline, targets: gsap.TweenTarget, at: gsap.Position = 0, stagger = 0.08) {
+  tl.from(targets, { scale: 0.3, opacity: 0, duration: 0.8, ease: 'back.out(2.4)', stagger }, at)
+}
+
+/** Stickers land on the slide: big and turned, then pressed flat. */
+export function slap(tl: gsap.core.Timeline, targets: gsap.TweenTarget, at: gsap.Position = 0, stagger = 0.14) {
+  tl.from(targets, { scale: 1.9, rotation: 14, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', stagger }, at)
+}
+
+/** Footer on every slide: how to make your own, and the year's twelve months as dots. */
 export function foot(d: Data): string {
   const levels = heatLevels(d.months.map((m) => m.tokens || m.prompts))
-  const squares = levels.map((l) => `<i style="background:${l ? HEAT[Math.min(7, l + 1)] : 'var(--faint)'}"></i>`).join('')
-  return `<footer class="foot"><span>npx agent-wrapped</span><span class="strip">${squares}</span></footer>`
+  const dots = levels.map((l) => `<i style="opacity:${l ? (0.22 + l * 0.13).toFixed(2) : 0.12}"></i>`).join('')
+  return `<footer class="foot"><span class="cmd">npx agent-wrapped</span><span class="strip">${dots}</span></footer>`
 }

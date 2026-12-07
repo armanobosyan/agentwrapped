@@ -9,7 +9,6 @@ export const you: Slide = {
   id: 'you',
   theme: 'paper',
   duration: 9,
-  ambient: '#f3ebdf',
   skip: (d) => d.human.prompts < 10,
   render: (d) => {
     const h = d.human
@@ -24,7 +23,7 @@ export const you: Slide = {
     if (h.questions) facts.push([h.questions, 'questions you asked.'])
     if (h.longest > 50) facts.push([h.longest, 'words in your longest prompt.'])
     return `
-      <p class="kicker">And you?</p>
+      <p class="kicker">and you?</p>
       <p class="lede you-lede">You sent <span class="accent">${int(h.prompts)}</span> prompts. ${short(h.words)} words${novels >= 1 ? `, about ${novels >= 2 ? `${Math.round(novels)} novels` : 'one novel'}` : ''}.</p>
       <div class="grow"></div>
       <div class="you-facts">${facts.slice(0, 4).map(([n, text]) => `<div><b class="num">${int(n)}</b><p>${text}</p></div>`).join('')}</div>
@@ -33,6 +32,6 @@ export const you: Slide = {
   enter(el, _d, tl) {
     reveal(tl, el.querySelector('.you-lede'), 0)
     tl.from(el.querySelectorAll('.you-facts > div'), { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.22 }, 0.6)
-    rise(tl, [el.querySelector('.kicker'), el.querySelector('.foot')], 0.6)
+    rise(tl, [el.querySelector('.foot')], 0.6)
   },
 }

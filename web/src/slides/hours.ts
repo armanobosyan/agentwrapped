@@ -15,7 +15,6 @@ export const hours: Slide = {
   id: 'hours',
   theme: 'paper',
   duration: 8,
-  ambient: '#f3ebdf',
   skip: (d) => d.hours.every((h) => !h),
   render: (d) => {
     const max = Math.max(...d.hours, 1)
@@ -49,12 +48,12 @@ export const hours: Slide = {
       ...(d.human.latest ? [['Latest prompt', `${clock(d.human.latest.time)}, ${day(d.human.latest.date)}`]] : []),
     ]
     return `
-      <p class="kicker">Your hours</p>
+      <p class="kicker">your hours</p>
       <p class="lede hours-lede">${LEDE[d.persona.time]}</p>
       <svg class="dial" viewBox="0 0 888 888" aria-label="Prompts by hour of the day">
         <circle cx="${cx}" cy="${cy}" r="${inner - 28}" class="face"/>
         <text x="${cx}" y="${cy - 8}" class="center num">${int(total)}</text>
-        <text x="${cx}" y="${cy + 36}" class="center-label">PROMPTS</text>
+        <text x="${cx}" y="${cy + 38}" class="center-label">prompts</text>
         ${spokes}${ticks}
       </svg>
       <div class="grow"></div>
@@ -68,6 +67,6 @@ export const hours: Slide = {
       tl.from(line, { attr: { x2: line.getAttribute('x1')!, y2: line.getAttribute('y1')! }, duration: 1.2, ease: 'expo.out' }, 0.4 + i * 0.035)
     })
     tl.from(el.querySelectorAll('.dial text, .dial circle'), { opacity: 0, duration: 0.8 }, 0.5)
-    rise(tl, [...el.querySelectorAll('.hours-facts > div'), el.querySelector('.kicker'), el.querySelector('.foot')], 1.4)
+    rise(tl, [...el.querySelectorAll('.hours-facts > div'), el.querySelector('.foot')], 1.4)
   },
 }

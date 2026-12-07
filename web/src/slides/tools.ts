@@ -15,9 +15,8 @@ const KINDS: [string, string][] = [
 
 export const tools: Slide = {
   id: 'tools',
-  theme: 'furnace',
+  theme: 'ink',
   duration: 9,
-  ambient: '#ff6a24',
   skip: (d) => d.tools.total < 10,
   render: (d) => {
     const c = d.tools.categories
@@ -27,7 +26,7 @@ export const tools: Slide = {
     const kinds = KINDS.filter(([k]) => c[k]).sort((a, b) => c[b[0]] - c[a[0]]).slice(0, 6)
     const favorite = d.tools.commands[0]
     return `
-      <p class="kicker">What your agents did</p>
+      <p class="kicker">what your agents did</p>
       <p class="lede tools-lede">Your agents made</p>
       <div class="hero tools-hero">${odometer(int(d.tools.total))}</div>
       <p class="tools-unit">tool calls</p>
@@ -44,6 +43,6 @@ export const tools: Slide = {
     roll(tl, el.querySelector('.tools-hero')!, 0.2, 2.2)
     rise(tl, el.querySelector('.tools-unit'), 0.7)
     rise(tl, el.querySelectorAll('.tools-grid > div'), 1.2, 0.08)
-    rise(tl, [...el.querySelectorAll('.tools-facts p'), el.querySelector('.kicker'), el.querySelector('.foot')], 1.8, 0.12)
+    rise(tl, [...el.querySelectorAll('.tools-facts p'), el.querySelector('.foot')], 1.8, 0.12)
   },
 }

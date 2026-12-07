@@ -1,81 +1,68 @@
-.flame {
-  width: 888px;
-  height: 680px;
-  margin: 10px 0 0;
+.persona .kicker {
+  align-self: center;
+}
+
+.pe-stage {
+  position: relative;
+  height: 990px;
+  margin-top: 0;
+}
+
+.burst {
+  position: absolute;
   overflow: visible;
 }
 
-.flame-glow {
-  opacity: 0.7;
+.burst path {
+  fill: #fff;
+  opacity: 0.2;
 }
 
-.flame-label {
-  font-family: var(--mono);
-  font-size: 20px;
-  letter-spacing: 0.14em;
-  fill: var(--muted);
+.pe-burst {
+  left: 50%;
+  top: 470px;
+  width: 1500px;
+  height: 1500px;
+  margin: -750px 0 0 -750px;
+  z-index: -1;
 }
 
-.persona-pre {
-  margin-top: 10px;
-  font-style: italic;
-  color: var(--muted);
+.pe-creature {
+  position: absolute;
+  left: 50%;
+  top: 60px;
+  width: 820px;
+  height: 820px;
+  margin-left: -410px;
+  overflow: visible;
 }
 
-.persona-title {
-  margin: 14px 0 0 -6px;
-  font-size: 124px;
-  line-height: 0.95;
+.pe-stage .sticker {
+  position: absolute;
+  z-index: 2;
 }
 
-.persona-title .mask {
-  display: block;
+.pe-name {
+  margin-top: 8px;
+  text-align: center;
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
-.persona-glow-line {
-  filter: drop-shadow(0 0 50px rgba(255, 106, 36, 0.5));
-}
-
-.persona-noun {
-  display: block;
-  --soft: 100;
-  --wght: 850;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  font-weight: var(--wght);
-  font-variation-settings: 'SOFT' var(--soft), 'WONK' 1;
-  color: var(--h6);
-}
-
-.persona-why {
-  margin-top: 40px;
+.pe-line {
+  margin: 40px auto 0;
+  max-width: 860px;
+  text-align: center;
   font-size: 50px;
+  font-weight: 720;
   line-height: 1.12;
-  letter-spacing: -0.012em;
-  max-width: 880px;
-  text-wrap: pretty;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.persona-why em {
-  color: var(--muted);
-}
-
-.traits {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 44px;
-}
-
-.traits .label {
-  margin-right: 8px;
-}
-
-.chip {
-  font-family: var(--mono);
-  font-size: 26px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  border: 2px solid color-mix(in srgb, var(--ink) 28%, transparent);
+.pe-rarity {
+  margin-top: 28px;
+  text-align: center;
 }

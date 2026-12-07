@@ -3,13 +3,12 @@ import { foot, reveal, rise } from '../fx'
 import type { Slide } from '../story'
 import './crew.css'
 
-const COLORS = ['#ff6a24', '#ffd98a', '#d63f12', '#f3ebdf']
+const COLORS = ['#2d5bff', '#ff4127', '#7c5cff', '#141118']
 
 export const crew: Slide = {
   id: 'crew',
-  theme: 'furnace',
+  theme: 'yellow',
   duration: 8,
-  ambient: '#ff6a24',
   skip: (d) => !d.agents.length,
   render: (d) => {
     const total = d.agents.reduce((n, a) => n + a.tokens, 0) || 1
@@ -32,7 +31,7 @@ export const crew: Slide = {
       })
       .join('')
     return `
-      <p class="kicker">Your crew</p>
+      <p class="kicker">your crew</p>
       <p class="lede crew-lede">${lede}</p>
       <div class="hero crew-share num">${share}%</div>
       <p class="crew-of">of your tokens went through ${lead.name}</p>
@@ -49,6 +48,6 @@ export const crew: Slide = {
     tl.fromTo(state, { v: 0 }, { v: target, duration: 1.8, ease: 'expo.out', onUpdate: () => void (share.textContent = `${Math.round(state.v)}%`) }, 0.3)
     rise(tl, el.querySelector('.crew-of'), 0.6)
     tl.from(el.querySelectorAll('.agent-bar i'), { scaleX: 0, transformOrigin: '0 50%', duration: 1.4, ease: 'expo.out', stagger: 0.15 }, 1)
-    rise(tl, [...el.querySelectorAll('.agent-top, .agent .note'), el.querySelector('.kicker'), el.querySelector('.foot')], 0.9, 0.06)
+    rise(tl, [...el.querySelectorAll('.agent-top, .agent .note'), el.querySelector('.foot')], 0.9, 0.06)
   },
 }

@@ -5,9 +5,8 @@ import './projects.css'
 
 export const projects: Slide = {
   id: 'projects',
-  theme: 'oxblood',
+  theme: 'pink',
   duration: 8,
-  ambient: '#93200f',
   skip: (d) => !d.projects.length,
   render: (d) => {
     const top = d.projects.slice(0, 5)
@@ -27,7 +26,7 @@ export const projects: Slide = {
         </li>`)
       .join('')
     return `
-      <p class="kicker">Projects</p>
+      <p class="kicker">projects</p>
       <p class="lede projects-lede">${lede}</p>
       <div class="grow"></div>
       <ol class="projects">${rows}</ol>
@@ -37,6 +36,6 @@ export const projects: Slide = {
     reveal(tl, el.querySelector('.projects-lede'), 0)
     tl.from(el.querySelectorAll('.projects li'), { x: -60, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1 }, 0.5)
     tl.from(el.querySelectorAll('.projects .track i'), { scaleX: 0, transformOrigin: '0 50%', duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0.8)
-    rise(tl, [el.querySelector('.kicker'), el.querySelector('.foot')], 0.8)
+    rise(tl, [el.querySelector('.foot')], 0.8)
   },
 }

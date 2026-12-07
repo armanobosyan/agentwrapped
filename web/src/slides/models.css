@@ -19,21 +19,21 @@
 }
 
 .board .rank {
-  font-family: var(--mono);
-  font-size: 28px;
+  font-size: 30px;
+  font-weight: 800;
   color: var(--muted);
 }
 
 .board .name {
   font-size: 72px;
-  font-weight: 650;
-  letter-spacing: -0.025em;
+  font-weight: 900;
+  letter-spacing: -0.04em;
   line-height: 1;
 }
 
 .board .share {
   font-size: 56px;
-  font-weight: 500;
+  font-weight: 800;
 }
 
 .board .meta {
@@ -43,13 +43,11 @@
 
 .board li.first .name {
   font-size: 150px;
-  font-weight: 800;
-  font-variation-settings: 'SOFT' 100;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 
 .board li.first .share {
   font-size: 80px;
-  font-weight: 700;
-  color: var(--accent);
+  font-weight: 900;
+  color: var(--c-lime);
 }

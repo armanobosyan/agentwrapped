@@ -151,6 +151,24 @@ test('summary: streaks, sessions running at once, and the persona', () => {
   assert.equal(persona(s).time, 'midnight')
 })
 
+test('persona: the trait that stands out most wins', () => {
+  const base = {
+    hours: Array(24).fill(1),
+    totals: { tokens: 0, activeDays: 10, projects: 2, lines: 0 },
+    sessions: { peak: { count: 1 }, longestStretch: { minutes: 30 } },
+    streak: { days: 3 },
+    human: { prompts: 400, please: 0, thanks: 0, interrupts: 0, avgWords: 20 },
+  }
+  const with_ = (patch) => persona({ ...base, ...patch, human: { ...base.human, ...patch.human } })
+  assert.equal(with_({ totals: { ...base.totals, projects: 120 } }).type, 'goblin')
+  assert.equal(with_({ human: { avgWords: 3 } }).type, 'dry')
+  assert.equal(with_({ human: { please: 60 } }).type, 'golden')
+  assert.equal(with_({ sessions: { peak: { count: 12 } } }).type, 'swarm')
+  // Too few prompts: ratios do not count.
+  assert.notEqual(with_({ human: { prompts: 10, please: 9 } }).type, 'golden')
+  assert.equal(with_({}).traits.length, 3)
+})
+
 test('helpers', () => {
   assert.equal(addedLines('a\nb\nc', 'a\nB\nc\nd'), 2)
   assert.equal(patchAddedLines('*** Begin Patch\n+++ b/x\n+new\n-old\n context'), 1)

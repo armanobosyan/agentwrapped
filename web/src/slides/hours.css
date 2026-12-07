@@ -10,39 +10,36 @@
 }
 
 .dial line {
-  stroke: var(--ink);
-  stroke-width: 20;
+  stroke: var(--c-blue);
+  stroke-width: 22;
   stroke-linecap: round;
-  opacity: 0.85;
 }
 
 .dial line.peak {
-  stroke: var(--accent);
-  opacity: 1;
+  stroke: var(--c-red);
 }
 
 .dial .face {
-  fill: color-mix(in srgb, var(--ink) 6%, transparent);
+  fill: #fff;
+  filter: drop-shadow(0 14px 24px rgba(20, 17, 24, 0.14));
 }
 
 .dial text {
-  font-family: var(--mono);
-  font-size: 24px;
+  font-size: 28px;
+  font-weight: 800;
   fill: var(--muted);
   text-anchor: middle;
-  letter-spacing: 0.04em;
 }
 
 .dial .center {
-  font-family: var(--serif);
-  font-size: 64px;
-  font-weight: 700;
+  font-size: 68px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
   fill: var(--ink);
 }
 
 .dial .center-label {
-  font-size: 20px;
-  letter-spacing: 0.16em;
+  font-size: 26px;
 }
 
 .hours-facts {
@@ -60,8 +57,8 @@
 }
 
 .hours-facts b {
-  font-size: 46px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
   line-height: 1.05;
 }

@@ -1,5 +1,5 @@
-// A persona is a time of day plus a working style, for example "Midnight Orchestrator".
-// Each style score is about 1 for a typical heavy user; the highest score wins.
+// A persona is the working style where a year stands out most, plus the time of day of most prompts.
+// Each score is about 1 for a heavy user on that trait. The highest score wins.
 
 const BANDS = [
   { id: 'dawn', from: 5, to: 9 },
@@ -8,27 +8,35 @@ const BANDS = [
   { id: 'midnight', from: 22, to: 29 }, // 22:00 to 05:00
 ]
 
+// Ratios of prompts mean little below this many prompts.
+const MIN_PROMPTS = 50
+
 export function persona(s) {
-  const prompts = s.hours.reduce((a, b) => a + b, 0) || 1
+  const total = s.hours.reduce((a, b) => a + b, 0) || 1
   let time = BANDS[1]
   let best = 0
   for (const band of BANDS) {
     let count = 0
     for (let h = band.from; h < band.to; h++) count += s.hours[h % 24]
-    const ratio = count / prompts / ((band.to - band.from) / 24)
+    const ratio = count / total / ((band.to - band.from) / 24)
     if (ratio > best) [best, time] = [ratio, band]
   }
 
+  const h = s.human
+  const talks = h.prompts >= MIN_PROMPTS
   const perDay = s.totals.activeDays ? s.totals.tokens / s.totals.activeDays : 0
   const scores = {
-    furnace: perDay / 250e6,
-    orchestrator: (s.sessions.peak?.count ?? 0) / 4,
-    marathoner: (s.sessions.longestStretch?.minutes ?? 0) / 480,
-    diplomat: s.human.prompts > 50 ? (s.human.please + s.human.thanks) / s.human.prompts / 0.08 : 0,
-    explorer: s.totals.projects / 60,
-    builder: s.totals.lines / 1_000_000,
-    director: s.human.prompts > 50 ? s.human.interrupts / s.human.prompts / 0.04 : 0,
+    whale: perDay / 300e6,
+    swarm: (s.sessions.peak?.count ?? 0) / 5,
+    lockedin: (s.sessions.longestStretch?.minutes ?? 0) / 360,
+    golden: talks ? (h.please + h.thanks) / h.prompts / 0.05 : 0,
+    goblin: s.totals.projects / 40,
+    shipper: s.totals.lines / 500_000,
+    backseat: talks ? h.interrupts / h.prompts / 0.03 : 0,
+    yapper: talks ? h.avgWords / 45 : 0,
+    dry: talks && h.avgWords ? 7 / h.avgWords : 0,
+    nodaysoff: s.streak.days / 60,
   }
-  const traits = Object.entries(scores).sort((a, b) => b[1] - a[1]).map(([id]) => id)
-  return { time: time.id, style: traits[0], traits: traits.slice(0, 3) }
+  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]).map(([id]) => id)
+  return { type: ranked[0], time: time.id, traits: ranked.slice(1, 4) }
 }

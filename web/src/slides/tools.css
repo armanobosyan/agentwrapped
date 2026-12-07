@@ -3,17 +3,16 @@
 }
 
 .tools-hero {
-  margin: 30px 0 0 -8px;
-  font-size: 190px;
-  color: var(--h6);
-  filter: drop-shadow(0 0 60px rgba(255, 106, 36, 0.45));
+  margin: 34px 0 0 -10px;
+  font-size: 200px;
+  color: var(--c-lime);
 }
 
 .tools-unit {
-  font-size: 84px;
+  font-size: 88px;
   font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   line-height: 1;
   margin-top: 6px;
 }
@@ -21,21 +20,36 @@
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 34px 40px;
-  margin-top: 72px;
+  gap: 20px;
+  margin-top: 64px;
 }
 
+/* Each kind of tool call is a candy tile. */
 .tools-grid > div {
   display: grid;
-  gap: 6px;
-  padding-top: 18px;
-  border-top: 2px solid var(--faint);
+  gap: 8px;
+  padding: 28px 34px 30px;
+  border-radius: 44px;
+  background: var(--t);
+  color: var(--c-ink);
+  box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.1), inset 0 8px 18px rgba(255, 255, 255, 0.4);
+}
+
+.tools-grid > div:nth-child(1) { --t: var(--c-lime); }
+.tools-grid > div:nth-child(2) { --t: var(--c-sky); }
+.tools-grid > div:nth-child(3) { --t: var(--c-pink); }
+.tools-grid > div:nth-child(4) { --t: var(--c-yellow); }
+.tools-grid > div:nth-child(5) { --t: var(--c-orange); }
+.tools-grid > div:nth-child(6) { --t: #fff; }
+
+.tools-grid .label {
+  color: rgba(20, 17, 24, 0.62);
 }
 
 .tools-grid b {
   font-size: 76px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 900;
+  letter-spacing: -0.045em;
   line-height: 1;
 }
 
@@ -44,19 +58,19 @@
   gap: 18px;
   margin-bottom: 140px;
   font-size: 48px;
+  font-weight: 720;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .tools-facts b {
-  color: var(--h5);
-  font-weight: 750;
+  color: var(--c-lime);
+  font-weight: 900;
 }
 
 .tools-facts code {
-  font-family: var(--mono);
   font-size: 0.82em;
   padding: 0.05em 0.3em;
-  border-radius: 10px;
-  background: rgba(243, 235, 223, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
 }
