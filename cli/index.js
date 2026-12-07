@@ -52,7 +52,7 @@ const tty = process.stdout.isTTY && !process.env.NO_COLOR && !args.json
 const paint = (code) => (text) => (tty ? `\x1b[${code}m${text}\x1b[0m` : String(text))
 const dim = paint('2')
 const bold = paint('1')
-const ember = paint('38;2;255;106;44')
+const accent = paint('38;2;94;133;255')
 const num = (n) => Math.round(n).toLocaleString('en-US')
 const log = (line = '') => !args.json && console.log(line)
 
@@ -70,7 +70,7 @@ function progress(label, total) {
   const draw = () => {
     if (!tty) return
     const pct = total ? Math.floor((done / total) * 100) : 0
-    process.stdout.write(`\r  ${ember(FRAMES[frame++ % FRAMES.length])} ${label} ${dim(`${pct}%`)}\x1b[K`)
+    process.stdout.write(`\r  ${accent(FRAMES[frame++ % FRAMES.length])} ${label} ${dim(`${pct}%`)}\x1b[K`)
   }
   const timer = tty ? setInterval(draw, 80) : null
   return {
@@ -78,7 +78,7 @@ function progress(label, total) {
     end: (detail) => {
       clearInterval(timer)
       if (tty) process.stdout.write('\r\x1b[K')
-      log(`  ${ember('✓')} ${label.padEnd(12)} ${dim(detail)}`)
+      log(`  ${accent('✓')} ${label.padEnd(12)} ${dim(detail)}`)
     },
   }
 }
@@ -100,7 +100,7 @@ async function scan(label, files, collect, unit) {
 }
 
 log()
-log(`  ${bold('agent wrapped')} ${dim('·')} ${ember(year)}`)
+log(`  ${bold('agent wrapped')} ${dim('·')} ${accent(year)}`)
 log()
 
 const acc = createAcc(year)
@@ -165,7 +165,7 @@ mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, html)
 
 log()
-log(`  ${ember('→')} ${out}`)
+log(`  ${accent('→')} ${out}`)
 log()
 if (args.open) {
   const [cmd, cmdArgs] =
