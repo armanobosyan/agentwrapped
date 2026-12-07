@@ -1,3 +1,4 @@
+import { avatarOf, pixels } from '../avatars'
 import { dayShort, escape, int, short } from '../format'
 import { heat, heatLevels, pop, rise, slap } from '../fx'
 import { TIME, rankLabel, tierOf } from '../ranks'
@@ -19,6 +20,9 @@ export const summary: Slide = {
   },
   enter(el, _d, tl) {
     tl.from(el.querySelector('.sm-avatar'), { scale: 0, rotation: -40, duration: 0.9, ease: 'back.out(1.8)' }, 0)
+    slap(tl, el.querySelector('.sm-rank'), 0.7)
+    // The agent hops twice when its rank lands.
+    tl.to(el.querySelector('.sm-avatar svg'), { y: -16, duration: 0.14, ease: 'power2.out', yoyo: true, repeat: 3 }, 0.85)
     rise(tl, el.querySelectorAll('.sm-id > *'), 0.15, 0.08)
     pop(tl, el.querySelector('.sm-say'), 0.5)
     pop(tl, el.querySelectorAll('.tile'), 0.35, 0.07)
@@ -83,6 +87,7 @@ function year(d: Data) {
 function card(d: Data, format: Format) {
   const tier = tierOf(d)
   const label = rankLabel(d)
+  const agent = avatarOf(d)
   const t = d.totals
   const peak = d.sessions.peak.count
   const [big, mid, small] = WIDTHS[format]
@@ -105,7 +110,10 @@ function card(d: Data, format: Format) {
   return `
     <div class="sm sm-${format}">
       <header class="sm-head">
-        <img class="sm-avatar" src="${tier.badge}" alt="${label} badge" style="--zoom:${tier.zoom}">
+        <div class="sm-avatar" style="background:${agent.tile}">
+          ${pixels(agent)}
+          <img class="sm-rank" src="${tier.badge}" alt="${label} badge" style="--zoom:${tier.zoom}">
+        </div>
         <div class="sm-id">
           <p class="sm-kicker">my ${d.year} agent rank</p>
           <h2 class="sm-name" style="font-size:${nameSize}px">${label}</h2>

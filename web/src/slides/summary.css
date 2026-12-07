@@ -28,22 +28,40 @@
   row-gap: 24px;
 }
 
-/* Who: the rank badge as an avatar, and the rank. */
+/* Who: the top agent as a pixel avatar with the rank badge on its corner, and the rank. */
 
 .sm-head {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 64px;
 }
 
 .sm-avatar {
+  position: relative;
   flex: none;
-  width: 260px;
-  height: 260px;
-  margin: -20px -10px -4px -16px;
-  transform: rotate(-4deg) scale(var(--zoom, 1));
-  filter: drop-shadow(0 18px 26px rgba(20, 17, 24, 0.32));
+  width: 236px;
+  height: 236px;
+  border-radius: 66px;
+  border: 9px solid #fff;
+  box-shadow: 0 20px 44px rgba(20, 17, 24, 0.24);
+  transform: rotate(-4deg);
+  display: grid;
+  place-items: center;
+}
+
+.sm-avatar svg {
+  width: 94%;
+}
+
+.sm-rank {
+  position: absolute;
+  right: -42px;
+  bottom: -44px;
+  width: 124px;
+  height: 124px;
+  transform: rotate(8deg) scale(var(--zoom, 1));
+  filter: drop-shadow(0 8px 12px rgba(20, 17, 24, 0.3));
 }
 
 .sm-kicker {
@@ -292,8 +310,16 @@
 /* Square: no model bar, smaller numbers. */
 
 .sm-square .sm-avatar {
-  width: 210px;
-  height: 210px;
+  width: 196px;
+  height: 196px;
+  border-radius: 56px;
+}
+
+.sm-square .sm-rank {
+  width: 104px;
+  height: 104px;
+  right: -42px;
+  bottom: -36px;
 }
 
 .sm-square .sm-grid {
@@ -329,8 +355,16 @@
 }
 
 .sm-wide .sm-avatar {
-  width: 360px;
-  height: 360px;
+  width: 320px;
+  height: 320px;
+  border-radius: 88px;
+}
+
+.sm-wide .sm-rank {
+  width: 160px;
+  height: 160px;
+  right: -64px;
+  bottom: -56px;
 }
 
 .sm-wide .sm-time {
