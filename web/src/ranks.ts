@@ -15,11 +15,11 @@ export interface Tier {
   /** The rank badge image, and how much to enlarge it: simple badges fill less of their box. */
   badge: string
   zoom: number
-  /** The card color. */
+  /** The rank slide color. */
   bg: string
   /** A painted background that replaces the plain color, for the top tier. */
   paint?: string
-  /** A light tint: tiles, bars and the hottest days. */
+  /** A light tint for the rays on the rank slide. */
   light: string
   /** One line for the card. */
   line: string

@@ -13,6 +13,5 @@ import { rate } from './rate'
 import { summary } from './summary'
 import { tools } from './tools'
 import { year } from './year'
-import { you } from './you'
 
-export const slides: Slide[] = [intro, burn, bill, year, hottest, rate, hours, crew, models, projects, tools, parallel, you, rank, summary]
+export const slides: Slide[] = [intro, burn, bill, year, hottest, rate, hours, crew, models, projects, tools, parallel, rank, summary]
