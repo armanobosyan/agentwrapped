@@ -4,7 +4,7 @@ Your year with AI coding agents, as a story you can share.
 
 ![Agent Wrapped: story slides of a year with coding agents](docs/cover.png)
 
-Website: [agentwrapped.whoopscope.workers.dev](https://agentwrapped.whoopscope.workers.dev)
+Website: [agentwrapped.app](https://agentwrapped.app)
 
 `agent-wrapped` reads the local history of your coding agents, adds up the year, and opens a page with animated story slides: tokens burned, the bill at API prices, the year as a heatmap, your hottest day, your hours, your crew, models and projects, what your agents did, how many ran at once, and your agent rank. Every slide saves as a 1080 × 1920 image for stories. The summary card also saves as a 1080 × 1080 square and a 1920 × 1080 wide image.
 

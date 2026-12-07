@@ -2,7 +2,7 @@
   "name": "agent-wrapped",
   "version": "0.1.0",
   "description": "Your year with AI coding agents, wrapped.",
-  "homepage": "https://agentwrapped.whoopscope.workers.dev",
+  "homepage": "https://agentwrapped.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/tornikegomareli/agentwrapped.git"

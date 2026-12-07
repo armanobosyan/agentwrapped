@@ -1,5 +1,6 @@
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
+import { WEBSITE } from './links'
 import type { Data } from './types'
 
 gsap.registerPlugin(SplitText)
@@ -107,9 +108,9 @@ export function twinkle(tl: gsap.core.Timeline, sparks: gsap.TweenTarget, at: gs
   tl.to(sparks, { scale: 0.45, opacity: 0.5, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: 9, stagger: { each: 0.2, from: 'random' } }, typeof at === 'number' ? at + 0.9 : at)
 }
 
-/** Footer on every slide: how to make your own, and the year's twelve months as dots. */
+/** Footer on every slide: the website, so a shared slide leads back here, and the year's twelve months as dots. */
 export function foot(d: Data): string {
   const levels = heatLevels(d.months.map((m) => m.tokens || m.prompts))
   const dots = levels.map((l) => `<i style="opacity:${l ? (0.22 + l * 0.13).toFixed(2) : 0.12}"></i>`).join('')
-  return `<footer class="foot"><span class="cmd">npx agent-wrapped</span><span class="strip">${dots}</span></footer>`
+  return `<footer class="foot"><span class="site">${WEBSITE}</span><span class="strip">${dots}</span></footer>`
 }
