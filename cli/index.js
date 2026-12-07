@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { createAcc } from './acc.js'
-import { persona } from './persona.js'
+import { rank, timeOfDay } from './rank.js'
 import { claudeFiles, collectClaude } from './sources/claude.js'
 import { codexFiles, collectCodex } from './sources/codex.js'
 import { opencodeDb, collectOpencode } from './sources/opencode.js'
@@ -125,7 +125,8 @@ if (db) {
 }
 
 const summary = acc.summary()
-summary.persona = persona(summary)
+summary.rank = rank(summary)
+summary.time = timeOfDay(summary)
 
 if (args.json) {
   console.log(JSON.stringify(summary, null, 2))

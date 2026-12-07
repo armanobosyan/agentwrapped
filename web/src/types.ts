@@ -1,6 +1,4 @@
-// The yearly summary written by the CLI (cli/acc.js `summary()` plus the persona).
-
-export type PersonaId = 'whale' | 'swarm' | 'lockedin' | 'golden' | 'goblin' | 'shipper' | 'backseat' | 'yapper' | 'dry' | 'nodaysoff'
+// The yearly summary written by the CLI (cli/acc.js `summary()` plus the rank and time of day).
 
 export interface Named {
   name: string
@@ -81,7 +79,17 @@ export interface Data {
     favorite: Named[]
     latest: { time: string; date: string } | null
   }
-  persona: { type: PersonaId; time: 'dawn' | 'day' | 'dusk' | 'midnight'; traits: PersonaId[] }
+  /** Tier 0 (Iron) to 9 (Challenger), division 4 (IV) to 1 (I) below Master, and the XP range of this step. */
+  rank: {
+    tier: number
+    division: number | null
+    xp: number
+    parts: { tokens: number; days: number; streak: number; parallel: number }
+    from: number
+    to: number | null
+  }
+  /** When most prompts were sent. */
+  time: 'dawn' | 'day' | 'dusk' | 'midnight'
 }
 
 declare global {

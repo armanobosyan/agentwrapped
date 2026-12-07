@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
 import { addedLines, commandName, createAcc, patchAddedLines, projectName } from '../cli/acc.js'
-import { persona } from '../cli/persona.js'
+import { rank, timeOfDay, xpParts } from '../cli/rank.js'
 import { costOf, modelName } from '../cli/pricing.js'
 import { claudeFiles, collectClaude } from '../cli/sources/claude.js'
 import { codexFiles, collectCodex } from '../cli/sources/codex.js'
@@ -137,7 +137,7 @@ test('pi: counts entries copied into a forked session once', async () => {
   assert.equal(s.totals.lines, 3)
 })
 
-test('summary: streaks, sessions running at once, and the persona', () => {
+test('summary: streaks, sessions running at once, and the time of day', () => {
   const acc = createAcc(2026)
   for (const day of [1, 2, 3, 5]) acc.prompt({ agent: 'claude', ts: new Date(2026, 0, day, 23).getTime(), session: `d${day}`, project: '/p', text: 'go' })
   for (const session of ['a', 'b', 'c']) {
@@ -148,25 +148,23 @@ test('summary: streaks, sessions running at once, and the persona', () => {
   assert.equal(s.streak.from, '2026-01-01')
   assert.equal(s.sessions.peak.count, 3)
   assert.equal(s.sessions.longestStretch.minutes, 26)
-  assert.equal(persona(s).time, 'midnight')
+  assert.equal(timeOfDay(s), 'midnight')
 })
 
-test('persona: the trait that stands out most wins', () => {
-  const base = {
-    hours: Array(24).fill(1),
-    totals: { tokens: 0, activeDays: 10, projects: 2, lines: 0 },
-    sessions: { peak: { count: 1 }, longestStretch: { minutes: 30 } },
-    streak: { days: 3 },
-    human: { prompts: 400, please: 0, thanks: 0, interrupts: 0, avgWords: 20 },
-  }
-  const with_ = (patch) => persona({ ...base, ...patch, human: { ...base.human, ...patch.human } })
-  assert.equal(with_({ totals: { ...base.totals, projects: 120 } }).type, 'goblin')
-  assert.equal(with_({ human: { avgWords: 3 } }).type, 'dry')
-  assert.equal(with_({ human: { please: 60 } }).type, 'golden')
-  assert.equal(with_({ sessions: { peak: { count: 12 } } }).type, 'swarm')
-  // Too few prompts: ratios do not count.
-  assert.notEqual(with_({ human: { prompts: 10, please: 9 } }).type, 'golden')
-  assert.equal(with_({}).traits.length, 3)
+test('rank: XP from tokens, days, streak and agents at once, then tier and division', () => {
+  const year = (tokens, activeDays, streak, peak) => ({ totals: { tokens, activeDays }, streak: { days: streak }, sessions: { peak: { count: peak } } })
+  assert.deepEqual(xpParts(year(1e9, 100, 20, 3)), { tokens: 300, days: 100, streak: 20, parallel: 50 })
+  assert.equal(xpParts(year(5e5, 0, 0, 1)).tokens, 0)
+  assert.equal(xpParts(year(0, 0, 0, 40)).parallel, 300)
+
+  const at = (xp) => rank(year(0, xp, 0, 1))
+  assert.deepEqual([at(0).tier, at(0).division], [0, 4])
+  assert.deepEqual([at(149).tier, at(149).division], [0, 1])
+  assert.deepEqual([at(150).tier, at(150).division, at(150).from, at(150).to], [1, 4, 150, 175])
+  assert.deepEqual([at(800).tier, at(800).division, at(800).to], [7, null, 950])
+  assert.deepEqual([at(1300).tier, at(1300).to], [9, null])
+  // A heavy year: 138B tokens, 304 days, a 190-day streak, 9 agents at once.
+  assert.equal(rank(year(138e9, 304, 190, 9)).xp, 1208)
 })
 
 test('helpers', () => {

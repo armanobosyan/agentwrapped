@@ -49,7 +49,7 @@ export const hours: Slide = {
     ]
     return `
       <p class="kicker">your hours</p>
-      <p class="lede hours-lede">${LEDE[d.persona.time]}</p>
+      <p class="lede hours-lede">${LEDE[d.time]}</p>
       <svg class="dial" viewBox="0 0 888 888" aria-label="Prompts by hour of the day">
         <circle cx="${cx}" cy="${cy}" r="${inner - 28}" class="face"/>
         <text x="${cx}" y="${cy - 8}" class="center num">${int(total)}</text>

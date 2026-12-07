@@ -1,7 +1,7 @@
-import { creature, googly, inkOn } from '../creature'
+import { emblem, googly, inkOn } from '../creature'
 import { dayShort, escape, int, short } from '../format'
 import { heat, heatLevels, pop, rise, slap } from '../fx'
-import { TIME, personaOf } from '../personas'
+import { TIME, rankLabel, tierOf } from '../ranks'
 import type { Format, Slide } from '../story'
 import type { Data } from '../types'
 import './summary.css'
@@ -11,10 +11,13 @@ const SERIES = ['#141118', '#ffffff', '#d2f53c', '#8fd6ff', '#ffd43b', '#ff8fd0'
 
 export const summary: Slide = {
   id: 'summary',
-  theme: 'persona',
+  theme: 'summary',
+  // The card takes the tier's color: a gold card, a platinum card, a black card.
   style: (d) => {
-    const p = personaOf(d)
-    return `--bg:${p.bg};--ink:${p.ink};--me:${p.color};--me-ink:${inkOn(p.color)}`
+    const t = tierOf(d)
+    // On the black card the big tile is charcoal, so it still stands out.
+    const big = t.bg === '#141118' ? '#2a2632' : '#141118'
+    return `--bg:${t.bg};--ink:${inkOn(t.bg)};--me:${t.light};--me-ink:${inkOn(t.light)};--big:${big}`
   },
   duration: 12,
   render: (d) => card(d, 'story'),
@@ -23,7 +26,7 @@ export const summary: Slide = {
     wide: (d) => card(d, 'wide'),
   },
   enter(el, _d, tl) {
-    googly(el.querySelector<SVGSVGElement>('.sm-avatar .creature')!)
+    googly(el.querySelector<SVGSVGElement>('.sm-avatar .emblem')!)
     tl.from(el.querySelector('.sm-avatar'), { scale: 0, rotation: -40, duration: 0.9, ease: 'back.out(1.8)' }, 0)
     rise(tl, el.querySelectorAll('.sm-id > *'), 0.15, 0.08)
     pop(tl, el.querySelector('.sm-say'), 0.5)
@@ -66,7 +69,7 @@ function week(d: Data) {
 
 function models(d: Data) {
   const total = d.models.reduce((n, m) => n + m.tokens, 0) || 1
-  const colors = SERIES.filter((c) => c !== personaOf(d).bg)
+  const colors = SERIES.filter((c) => c !== tierOf(d).bg)
   const top = d.models.slice(0, 4).filter((m) => m.tokens / total >= 0.02)
   const rest = total - top.reduce((n, m) => n + m.tokens, 0)
   const parts = [...top.map((m) => ({ name: m.name, tokens: m.tokens })), ...(rest / total >= 0.01 ? [{ name: 'Other', tokens: rest }] : [])]
@@ -88,7 +91,8 @@ function year(d: Data) {
 }
 
 function card(d: Data, format: Format) {
-  const p = personaOf(d)
+  const tier = tierOf(d)
+  const label = rankLabel(d)
   const t = d.totals
   const peak = d.sessions.peak.count
   const [big, mid, small] = WIDTHS[format]
@@ -105,20 +109,21 @@ function card(d: Data, format: Format) {
     tile('t-streak', int(d.streak.days), d.streak.days === 1 ? 'day in a row' : 'days in a row', fit(int(d.streak.days), mid, midMax), week(d)),
     ...small3.map(([kind, value, label]) => tile(kind, value, label, smallSize)),
   ]
-  const longest = Math.max(...p.name.split(' ').map((w) => w.length))
-  const nameSize = { story: Math.min(118, Math.floor(600 / (longest * 0.58))), square: Math.min(96, Math.floor(640 / (longest * 0.58))), wide: Math.min(100, Math.floor(580 / (longest * 0.6))) }[format]
+  const longest = Math.max(...label.split(' ').map((w) => w.length))
+  const nameSize = { story: Math.min(124, Math.floor(600 / (longest * 0.6))), square: Math.min(104, Math.floor(640 / (longest * 0.6))), wide: Math.min(110, Math.floor(580 / (longest * 0.6))) }[format]
+  const say = `${int(d.rank.xp)} XP. ${tier.line}`
   return `
     <div class="sm sm-${format}">
       <header class="sm-head">
-        <div class="sm-avatar">${creature(d.persona.type, p.color)}</div>
+        <div class="sm-avatar">${emblem(tier, d.rank.tier, d.rank.division, { compact: true })}</div>
         <div class="sm-id">
-          <p class="sm-kicker">my ${d.year} with agents</p>
-          <h2 class="sm-name" style="font-size:${nameSize}px">${p.name}</h2>
-          ${format === 'wide' ? `<p class="sm-say">${p.line(d)}</p>` : ''}
+          <p class="sm-kicker">my ${d.year} agent rank</p>
+          <h2 class="sm-name" style="font-size:${nameSize}px">${label}</h2>
+          ${format === 'wide' ? `<p class="sm-say">${say}</p>` : ''}
         </div>
-        <span class="sticker sm-time">${TIME[d.persona.time]}</span>
+        <span class="sticker sm-time">${TIME[d.time]}</span>
       </header>
-      ${format === 'story' ? `<p class="sm-say">${p.line(d)}</p>` : ''}
+      ${format === 'story' ? `<p class="sm-say">${say}</p>` : ''}
       <div class="sm-grid">${tiles.join('')}</div>
       ${format === 'square' ? '' : models(d)}
       ${year(d)}

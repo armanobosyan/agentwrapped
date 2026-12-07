@@ -2,7 +2,7 @@
 
 Your year with AI coding agents, as a story you can share.
 
-`agent-wrapped` reads the local history of your coding agents, adds up the year, and opens a page with animated story slides: tokens burned, the bill at API prices, the year as a heatmap, your hottest day, your hours, your crew, models and projects, what your agents did, how many ran at once, your prompt habits, and your agent persona. Every slide saves as a 1080 × 1920 image for stories. The summary card also saves as a 1080 × 1080 square and a 1920 × 1080 wide image.
+`agent-wrapped` reads the local history of your coding agents, adds up the year, and opens a page with animated story slides: tokens burned, the bill at API prices, the year as a heatmap, your hottest day, your hours, your crew, models and projects, what your agents did, how many ran at once, your prompt habits, and your agent rank. Every slide saves as a 1080 × 1920 image for stories. The summary card also saves as a 1080 × 1080 square and a 1920 × 1080 wide image.
 
 ## Run
 
@@ -37,7 +37,7 @@ Everything runs on your computer. The page is one HTML file that holds totals on
 - Tokens are all tokens the models processed: input, output, cache writes and cache reads. Claude Code's `/stats` counts the same way.
 - Cost uses API list prices from `cli/pricing.js`, not what your plan charges.
 - Claude Code deletes transcripts after 30 days by default. For older days, the tool uses Claude Code's `/stats` cache: daily totals where the cache has them, and before that the all-time totals spread over active days by message count. Run `/stats` in Claude Code first to bring the cache up to date. To keep a full year next time, set `"cleanupPeriodDays": 365` in `~/.claude/settings.json`.
-- The persona is the trait where your numbers stand out most, out of ten: Token Whale (tokens a day), Swarm Lord (agents at once), Locked In (longest unbroken run), Golden Retriever (please and thank you), Side Quest Goblin (projects), Ship Machine (lines written), Backseat Driver (interruptions), Professional Yapper (long prompts), Dry Texter (short prompts) and No Days Off (streak). Each score is about 1 for a heavy user on that trait. The scores are in `cli/persona.js`.
+- The rank is XP on a ladder from Iron to Challenger. XP is 100 for every 10× tokens above a million, plus 1 per active day, 1 per day of your longest streak, and 25 per agent at once beyond the first (up to 13). The tiers start at 0, 150, 250, 350, 450, 550, 650, 800, 950 and 1100 XP. Tiers below Master have four divisions, IV to I. The numbers are in `cli/rank.js`.
 
 ## Develop
 

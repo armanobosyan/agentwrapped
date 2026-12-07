@@ -1,0 +1,142 @@
+.rank .kicker {
+  align-self: center;
+}
+
+.rk-stage {
+  position: relative;
+  height: 790px;
+  margin-top: -10px;
+}
+
+.burst {
+  position: absolute;
+  overflow: visible;
+}
+
+.burst path {
+  fill: var(--tier);
+  opacity: 0.22;
+}
+
+.rk-burst {
+  left: 50%;
+  top: 360px;
+  width: 1600px;
+  height: 1600px;
+  margin: -800px 0 0 -800px;
+  z-index: -1;
+}
+
+.rk-emblem {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 900px;
+  height: 800px;
+  margin-left: -450px;
+  overflow: visible;
+}
+
+.rk-time {
+  position: absolute;
+  left: 0;
+  top: 540px;
+  --r: 6deg;
+  z-index: 2;
+}
+
+.rk-name {
+  text-align: center;
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.rk-xp {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.rk-xp b {
+  font-weight: 900;
+}
+
+.rk-xp span {
+  display: inline-block;
+  color: var(--muted);
+}
+
+/* The scorecard: where the XP came from. */
+.rk-parts {
+  margin: 44px 30px 0;
+  padding: 14px 40px;
+  border-radius: 48px;
+  background: #fff;
+  color: var(--c-ink);
+  box-shadow: 0 20px 44px -18px rgba(20, 17, 24, 0.45);
+}
+
+.rk-parts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 0;
+  font-size: 38px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+
+.rk-parts > div + div {
+  border-top: 3px solid rgba(20, 17, 24, 0.08);
+}
+
+.rk-parts b {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+/* The ladder from Iron to Challenger. */
+.rk-ladder {
+  margin: 44px 40px 0;
+}
+
+.rk-dots {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.rk-dots i {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.35;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+}
+
+.rk-dots i.past {
+  opacity: 1;
+}
+
+.rk-dots i.on {
+  width: 64px;
+  height: 64px;
+  opacity: 1;
+  border: 6px solid #fff;
+  box-shadow: 0 8px 20px rgba(20, 17, 24, 0.3);
+}
+
+.rk-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--muted);
+}
