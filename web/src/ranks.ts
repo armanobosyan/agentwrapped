@@ -53,10 +53,3 @@ export const rankLabel = (d: Data) => `${tierOf(d).name}${d.rank.division ? ` ${
 
 export const roman = (division: number) => ROMAN[division]
 
-/** When most prompts were sent, as a sticker. */
-export const TIME: Record<Data['time'], string> = {
-  dawn: 'early bird',
-  day: '9-to-5 energy',
-  dusk: 'after hours',
-  midnight: 'night owl',
-}

@@ -30,14 +30,6 @@
 }
 
 
-.rk-time {
-  position: absolute;
-  left: 0;
-  top: 540px;
-  --r: 6deg;
-  z-index: 2;
-}
-
 .rk-name {
   text-align: center;
   font-weight: 900;

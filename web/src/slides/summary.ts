@@ -1,8 +1,8 @@
 import { avatarOf, pixels } from '../avatars'
 import { dayShort, escape, int, short } from '../format'
 import { REPO, WEBSITE } from '../links'
-import { heat, heatLevels, pop, rise, slap } from '../fx'
-import { TIME, rankLabel, tierOf } from '../ranks'
+import { heat, heatLevels, pop, rise } from '../fx'
+import { rankLabel, tierOf } from '../ranks'
 import type { Format, Slide } from '../story'
 import type { Data } from '../types'
 import './summary.css'
@@ -29,7 +29,6 @@ export const summary: Slide = {
     tl.from(el.querySelectorAll('.sm-bars i'), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.8, ease: 'back.out(2)', stagger: 0.03 }, 0.8)
     tl.from(el.querySelectorAll('.sm-mix i'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0.9)
     tl.from(el.querySelectorAll('.sm-year i:not(.pad)'), { scale: 0, duration: 0.5, ease: 'back.out(2)', stagger: 0.0025 }, 1)
-    slap(tl, el.querySelectorAll('.sm-head .sticker'), 1.2)
     rise(tl, el.querySelectorAll('.sm-models, .sm-foot'), 1, 0.1)
   },
 }
@@ -116,7 +115,6 @@ function card(d: Data, format: Format) {
           <h2 class="sm-name" style="font-size:${nameSize}px">${label}</h2>
           ${format === 'wide' ? `<p class="sm-say">${say}</p>` : ''}
         </div>
-        <span class="sticker sm-time">${TIME[d.time]}</span>
       </header>
       ${format === 'story' ? `<p class="sm-say">${say}</p>` : ''}
       <div class="sm-grid">${tiles.join('')}</div>

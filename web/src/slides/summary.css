@@ -31,7 +31,6 @@
 /* Who: the top agent's mascot, and the rank. */
 
 .sm-head {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 40px;
@@ -96,15 +95,6 @@
   background: #fff;
   border-radius: 6px 0 0 0;
   transform: skewX(28deg) rotate(8deg);
-}
-
-.sm-time {
-  position: absolute;
-  right: -10px;
-  top: -34px;
-  --s: #fff;
-  --r: 6deg;
-  font-size: 30px;
 }
 
 /* Tiles */
@@ -355,12 +345,6 @@
   border-radius: 88px;
 }
 
-
-.sm-wide .sm-time {
-  top: 40px;
-  right: auto;
-  left: 330px;
-}
 
 .sm-wide .sm-grid {
   grid-area: grid;

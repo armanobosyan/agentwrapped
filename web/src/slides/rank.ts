@@ -2,8 +2,8 @@ import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { inkOn } from '../color'
 import { int, short } from '../format'
-import { burst, count, foot, reveal, rise, slap, sparkles, twinkle } from '../fx'
-import { TIERS, TIME, rankLabel, roman, tierOf } from '../ranks'
+import { burst, count, foot, reveal, rise, sparkles, twinkle } from '../fx'
+import { TIERS, rankLabel, roman, tierOf } from '../ranks'
 import type { Slide } from '../story'
 import type { Data } from '../types'
 import './rank.css'
@@ -46,7 +46,6 @@ export const rank: Slide = {
       <div class="rk-stage">
         ${burst('rk-burst')}
         <img class="rk-badge" src="${tierOf(d).badge}" alt="${label} badge" style="--zoom:${tierOf(d).zoom}">
-        <span class="sticker rk-time" style="--s:#fff">${TIME[d.time]}</span>
       </div>
       <h2 class="rk-name" style="font-size:${size}px">${label}</h2>
       <p class="rk-xp"><b class="num">${int(d.rank.xp)}</b> XP <span>· ${nextStep(d)}</span></p>
@@ -74,7 +73,6 @@ export const rank: Slide = {
     rise(tl, el.querySelectorAll('.rk-parts > div'), 1.7, 0.1, 20)
     // Climb the ladder: each tier lands in turn, up to yours.
     tl.from(el.querySelectorAll('.rk-steps img'), { scale: 0, duration: 0.45, ease: 'back.out(3)', stagger: 0.07 }, 2.1)
-    slap(tl, el.querySelector('.rk-time'), 2.3)
     twinkle(tl, el.querySelectorAll('.sparkles i'), 0.4)
     rise(tl, [el.querySelector('.rk-ends'), el.querySelector('.foot')], 2.3)
   },
