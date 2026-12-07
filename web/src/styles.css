@@ -500,6 +500,33 @@ code,
   pointer-events: none;
 }
 
+/* Rays behind a prize, and sparkles around it. */
+.burst {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.burst path {
+  fill: var(--ray, #fff);
+  opacity: var(--ray-opacity, 0.2);
+}
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparkles i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  background: var(--spark, #fff);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
 /* A die-cut sticker: white edge, soft shadow, a little tilt. */
 .sticker {
   display: inline-flex;

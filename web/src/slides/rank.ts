@@ -2,21 +2,11 @@ import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { inkOn } from '../color'
 import { int, short } from '../format'
-import { count, foot, reveal, rise, slap } from '../fx'
+import { burst, count, foot, reveal, rise, slap, sparkles, twinkle } from '../fx'
 import { TIERS, TIME, rankLabel, roman, tierOf } from '../ranks'
 import type { Slide } from '../story'
 import type { Data } from '../types'
 import './rank.css'
-
-/** The burst of rays behind a badge, like a prize being revealed. */
-export function burst(className = ''): string {
-  const rays = Array.from({ length: 16 }, (_, i) => {
-    const a = (i / 16) * Math.PI * 2
-    const b = a + Math.PI / 16
-    return `<path d="M0,0 L${(Math.cos(a) * 1000).toFixed(0)},${(Math.sin(a) * 1000).toFixed(0)} L${(Math.cos(b) * 1000).toFixed(0)},${(Math.sin(b) * 1000).toFixed(0)} Z"/>`
-  }).join('')
-  return `<svg class="burst ${className}" viewBox="-500 -500 1000 1000" aria-hidden="true">${rays}</svg>`
-}
 
 /** "42 XP to Diamond I", or the top of the ladder. */
 export function nextStep(d: Data): string {
@@ -44,7 +34,7 @@ export const rank: Slide = {
   theme: 'rank',
   style: (d) => {
     const t = tierOf(d)
-    return `--bg:${t.bg};--ink:${inkOn(t.bg)};--tier:${t.light}`
+    return `--bg:${t.bg};--ink:${inkOn(t.bg)};--ray:${t.paint ? '#fff' : t.light};--ray-opacity:${t.paint ? 0.3 : 0.22}${t.paint ? `;background:${t.paint}` : ''}`
   },
   duration: 11,
   render: (d) => {
@@ -52,7 +42,8 @@ export const rank: Slide = {
     const size = Math.min(190, Math.floor(900 / (label.length * 0.62)))
     return `
       <p class="kicker">your ${d.year} rank</p>
-      <div class="rk-stage${tierOf(d).bg === '#141118' ? ' rk-glow' : ''}">
+      ${sparkles()}
+      <div class="rk-stage">
         ${burst('rk-burst')}
         <img class="rk-badge" src="${tierOf(d).badge}" alt="${label} badge" style="--zoom:${tierOf(d).zoom}">
         <span class="sticker rk-time" style="--s:#fff">${TIME[d.time]}</span>
@@ -84,6 +75,7 @@ export const rank: Slide = {
     // Climb the ladder: each tier lands in turn, up to yours.
     tl.from(el.querySelectorAll('.rk-steps img'), { scale: 0, duration: 0.45, ease: 'back.out(3)', stagger: 0.07 }, 2.1)
     slap(tl, el.querySelector('.rk-time'), 2.3)
+    twinkle(tl, el.querySelectorAll('.sparkles i'), 0.4)
     rise(tl, [el.querySelector('.rk-ends'), el.querySelector('.foot')], 2.3)
   },
 }

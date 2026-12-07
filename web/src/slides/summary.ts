@@ -1,6 +1,6 @@
 import { inkOn } from '../color'
 import { dayShort, escape, int, short } from '../format'
-import { heat, heatLevels, pop, rise, slap } from '../fx'
+import { burst, heat, heatLevels, pop, rise, slap, sparkles, twinkle } from '../fx'
 import { TIME, rankLabel, tierOf } from '../ranks'
 import type { Format, Slide } from '../story'
 import type { Data } from '../types'
@@ -16,11 +16,7 @@ export const summary: Slide = {
   style: (d) => {
     const t = tierOf(d)
     // On the black card the big tile is charcoal, so it still stands out.
-    const black = t.bg === '#141118'
-    const big = black ? '#2a2632' : '#141118'
-    // A glow keeps the badge's dark outline visible on the black card.
-    const shadow = black ? `${t.light}66` : 'rgba(20, 17, 24, 0.32)'
-    return `--bg:${t.bg};--ink:${inkOn(t.bg)};--me:${t.light};--me-ink:${inkOn(t.light)};--big:${big};--badge-shadow:${shadow}`
+    return `--bg:${t.bg};--ink:${inkOn(t.bg)};--me:${t.light};--me-ink:${inkOn(t.light)};--ray-opacity:${t.paint ? 0.28 : 0.14}${t.paint ? `;background:${t.paint}` : ''}`
   },
   duration: 12,
   render: (d) => card(d, 'story'),
@@ -29,6 +25,10 @@ export const summary: Slide = {
     wide: (d) => card(d, 'wide'),
   },
   enter(el, _d, tl) {
+    tl.from(el.querySelector('.sm-burst'), { scale: 0, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0)
+    tl.to(el.querySelector('.sm-burst'), { rotation: 30, duration: 12, ease: 'none' }, 0)
+    tl.fromTo(el.querySelector('.sm-sheen'), { xPercent: -60 }, { xPercent: 60, duration: 1.8, ease: 'power2.inOut' }, 0.5)
+    twinkle(tl, el.querySelectorAll('.sparkles i'), 0.3)
     tl.from(el.querySelector('.sm-avatar'), { scale: 0, rotation: -40, duration: 0.9, ease: 'back.out(1.8)' }, 0)
     rise(tl, el.querySelectorAll('.sm-id > *'), 0.15, 0.08)
     pop(tl, el.querySelector('.sm-say'), 0.5)
@@ -116,6 +116,7 @@ function card(d: Data, format: Format) {
   const say = `${int(d.rank.xp)} XP. ${tier.line}`
   return `
     <div class="sm sm-${format}">
+      <div class="sm-bg">${burst('sm-burst')}${sparkles()}<i class="sm-sheen"></i></div>
       <header class="sm-head">
         <img class="sm-avatar" src="${tier.badge}" alt="${label} badge" style="--zoom:${tier.zoom}">
         <div class="sm-id">

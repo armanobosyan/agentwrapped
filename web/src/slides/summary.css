@@ -8,6 +8,44 @@
   --heat-top: var(--me);
 }
 
+.sm > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Behind everything: rays from the badge, sparkles, and a band of light like foil. */
+.sm > .sm-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sm-burst {
+  left: 190px;
+  top: 240px;
+  width: 3600px;
+  height: 3600px;
+  margin: -1800px 0 0 -1800px;
+}
+
+.sm-square .sm-burst {
+  left: 150px;
+  top: 160px;
+}
+
+.sm-wide .sm-burst {
+  left: 250px;
+  top: 300px;
+}
+
+.sm-sheen {
+  position: absolute;
+  inset: -10% -40%;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0) 58%);
+  pointer-events: none;
+}
+
 .sm-story {
   padding: 112px 64px 56px;
   gap: 32px;
@@ -43,7 +81,7 @@
   height: 260px;
   margin: -20px -10px -4px -16px;
   transform: rotate(-4deg) scale(var(--zoom, 1));
-  filter: drop-shadow(0 18px 26px var(--badge-shadow));
+  filter: drop-shadow(0 18px 26px rgba(20, 17, 24, 0.32));
 }
 
 .sm-kicker {
@@ -139,7 +177,7 @@
 
 .t-tokens {
   grid-column: span 2;
-  background: var(--big);
+  background: var(--c-ink);
   color: #fff;
 }
 

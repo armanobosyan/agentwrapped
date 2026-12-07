@@ -8,16 +8,6 @@
   margin-top: -10px;
 }
 
-.burst {
-  position: absolute;
-  overflow: visible;
-}
-
-.burst path {
-  fill: var(--tier);
-  opacity: 0.22;
-}
-
 .rk-burst {
   left: 50%;
   top: 360px;
@@ -39,10 +29,6 @@
   filter: drop-shadow(0 34px 44px rgba(20, 17, 24, 0.35));
 }
 
-/* The black card: a gold glow keeps the badge's outline from vanishing. */
-.rk-glow .rk-badge {
-  filter: drop-shadow(0 0 60px rgba(255, 201, 51, 0.45));
-}
 
 .rk-time {
   position: absolute;

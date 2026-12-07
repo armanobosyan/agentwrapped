@@ -27,7 +27,29 @@ export function heatLevels(values: number[], hottest = 0): number[] {
 export function heat(level: number): string {
   if (!level) return 'var(--faint)'
   if (level >= 7) return 'var(--heat-top, #fff)'
-  return `color-mix(in oklab, var(--heat) ${Math.round(24 + ((level - 1) / 5) * 76)}%, var(--bg))`
+  return `color-mix(in oklab, var(--heat) ${Math.round(24 + ((level - 1) / 5) * 76)}%, transparent)`
+}
+
+/** A burst of rays, like a prize being revealed. */
+export function burst(className = ''): string {
+  const rays = Array.from({ length: 16 }, (_, i) => {
+    const a = (i / 16) * Math.PI * 2
+    const b = a + Math.PI / 16
+    return `<path d="M0,0 L${(Math.cos(a) * 1000).toFixed(0)},${(Math.sin(a) * 1000).toFixed(0)} L${(Math.cos(b) * 1000).toFixed(0)},${(Math.sin(b) * 1000).toFixed(0)} Z"/>`
+  }).join('')
+  return `<svg class="burst ${className}" viewBox="-500 -500 1000 1000" aria-hidden="true">${rays}</svg>`
+}
+
+// Sparkle spots: left and top in percent, and size in pixels. They stay on the edges and the top
+// band, away from text. Fixed, so every saved image matches.
+const SPARKS = [
+  [4, 2.5, 52], [62, 1.5, 30], [30, 1.2, 24], [96.5, 9, 26], [93, 22, 40], [2.5, 40, 34],
+  [97.5, 48, 46], [2, 72, 30], [97, 80, 34], [50, 99, 30], [80, 99.2, 26], [22, 99.3, 22],
+]
+
+/** Four-point sparkles scattered over the slide. */
+export function sparkles(className = ''): string {
+  return `<div class="sparkles ${className}" aria-hidden="true">${SPARKS.map(([x, y, s]) => `<i style="left:${x}%;top:${y}%;--s:${s}px"></i>`).join('')}</div>`
 }
 
 /** An odometer: each digit is a column that rolls to its value. The markup rests on the final value. */
@@ -77,6 +99,12 @@ export function pop(tl: gsap.core.Timeline, targets: gsap.TweenTarget, at: gsap.
 /** Stickers land on the slide: big and turned, then pressed flat. */
 export function slap(tl: gsap.core.Timeline, targets: gsap.TweenTarget, at: gsap.Position = 0, stagger = 0.14) {
   tl.from(targets, { scale: 1.9, rotation: 14, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', stagger }, at)
+}
+
+/** Sparkles pop in, then keep twinkling. */
+export function twinkle(tl: gsap.core.Timeline, sparks: gsap.TweenTarget, at: gsap.Position = 0) {
+  tl.from(sparks, { scale: 0, rotation: -90, duration: 0.6, ease: 'back.out(3)', stagger: 0.05 }, at)
+  tl.to(sparks, { scale: 0.45, opacity: 0.5, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: 9, stagger: { each: 0.2, from: 'random' } }, typeof at === 'number' ? at + 0.9 : at)
 }
 
 /** Footer on every slide: how to make your own, and the year's twelve months as dots. */

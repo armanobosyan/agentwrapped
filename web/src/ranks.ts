@@ -15,13 +15,24 @@ export interface Tier {
   /** The rank badge image, and how much to enlarge it: simple badges fill less of their box. */
   badge: string
   zoom: number
-  /** The card background. */
+  /** The card color. */
   bg: string
+  /** A painted background that replaces the plain color, for the top tier. */
+  paint?: string
   /** A light tint: tiles, bars and the hottest days. */
   light: string
   /** One line for the card. */
   line: string
 }
+
+// Holographic foil, like the rarest trading card.
+const HOLO = [
+  'radial-gradient(70% 50% at 8% 6%, #74f2ff, rgba(116, 242, 255, 0) 70%)',
+  'radial-gradient(60% 45% at 96% 22%, #ff86de, rgba(255, 134, 222, 0) 70%)',
+  'radial-gradient(70% 50% at 86% 86%, #ffe270, rgba(255, 226, 112, 0) 70%)',
+  'radial-gradient(60% 50% at 4% 94%, #b6ff70, rgba(182, 255, 112, 0) 70%)',
+  'linear-gradient(160deg, #9f86ff, #c08bff 45%, #7fd8ff)',
+].join(', ')
 
 // Same order and XP thresholds as TIERS in cli/rank.js. The badges are the Shield set from
 // Vector Ranks by RhosGFX (CC0), one colorway and level per tier. Emerald is the Sapphire badge
@@ -36,7 +47,7 @@ export const TIERS: Tier[] = [
   { name: 'Diamond', badge: diamond, zoom: 1.2, bg: '#3567f0', light: '#cddcff', line: 'The agents work for you now.' },
   { name: 'Master', badge: master, zoom: 1, bg: '#7a4fe8', light: '#dccfff', line: 'Main character energy.' },
   { name: 'Grandmaster', badge: grandmaster, zoom: 1, bg: '#d63a2b', light: '#ffd2cb', line: 'One step from the top.' },
-  { name: 'Challenger', badge: challenger, zoom: 1, bg: '#141118', light: '#ffc933', line: 'Final boss of agents.' },
+  { name: 'Challenger', badge: challenger, zoom: 1, bg: '#a98bff', paint: HOLO, light: '#ffc933', line: 'Final boss of agents.' },
 ]
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV']
