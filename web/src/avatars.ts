@@ -1,126 +1,104 @@
-// Pixel avatars for each agent, drawn on a 20 × 16 grid. Each letter is a color; a dot is empty.
+// The agent mascots from VibeCamp, copied from its app with their arms up. A sprite is text rows: each letter is a
+// palette color, and "." is clear.
 
 import type { Data } from './types'
 
-interface Sprite {
-  /** The tile color behind the sprite. */
+interface Mascot {
+  /** The tile color behind the mascot. */
   tile: string
-  colors: Record<string, string>
+  palette: Record<string, string>
   rows: string[]
 }
 
-const INK = '#141118'
-
-export const AVATARS: Record<string, Sprite> = {
-  // The Claude Code mascot: a wide orange block with tall eyes, short arms and four legs.
+export const MASCOTS: Record<string, Mascot> = {
+  // In the spirit of the Claude Code terminal mascot: a block body, tall eyes, side arms, four legs.
   claude: {
     tile: '#8fd6ff',
-    colors: { o: '#d97757', s: '#b4583b', k: INK },
+    palette: { B: '#d97757', h: '#e39981', b: '#98533d', E: '#1a1420' },
     rows: [
-      '....................',
-      '....................',
-      '....................',
-      '....oooooooooooo....',
-      '....oooooooooooo....',
-      '....ookooooookoo....',
-      '....ookooooookoo....',
-      '..oooooooooooooooo..',
-      '..oooooooooooooooo..',
-      '....oooooooooooo....',
-      '....ssssssssssss....',
-      '.....s.s....s.s.....',
-      '.....s.s....s.s.....',
-      '....................',
-      '....................',
-      '....................',
+      '.B.hhhhhhhhhhhh.B.',
+      '.B.BBBBBBBBBBBB.B.',
+      '.B.BBEBBBBBBEBB.B.',
+      '.BBBBEBBBBBBEBBBB.',
+      '...BBBBBBBBBBBB...',
+      '...BBBBBBBBBBBB...',
+      '...BBBBBBBBBBBB...',
+      '...bbbbbbbbbbbb...',
+      '....b.b....b.b....',
+      '....b.b....b.b....',
     ],
   },
-  // Codex: a little computer with a prompt for a face.
+  // A small terminal robot with a `>_` face and an antenna light.
   codex: {
     tile: '#d2f53c',
-    colors: { c: '#dddbe4', d: '#a9a5b4', k: INK, w: '#ffffff' },
+    palette: { B: '#e7e9ee', h: '#adafb3', b: '#8c929c', S: '#15171c', E: '#7cf29a', A: '#ff5d5d' },
     rows: [
-      '....................',
-      '....cccccccccccc....',
-      '...cccccccccccccc...',
-      '...cckkkkkkkkkkcc...',
-      '...cckwwkkkkkkkcc...',
-      '...cckkwwkkkkkkcc...',
-      '...cckkkwwkkkkkcc...',
-      '.cccckkwwkkkkkkcccc.',
-      '.cccckwwkkkwwwkcccc.',
-      '...cckkkkkkkkkkcc...',
-      '...cccccccccccccc...',
-      '...cccccccccccccc...',
-      '....dddddddddddd....',
-      '.....dd......dd.....',
-      '.....dd......dd.....',
-      '....................',
+      '........A.........',
+      '........b.........',
+      '.b.BBBBBBBBBBBB.b.',
+      '.b.BSSSSSSSSSSB.b.',
+      '.b.BSESSSSSSSSB.b.',
+      '.bbBSSESSSSSSSBbb.',
+      '...BSESSEEESSSB...',
+      '...BSSSSSSSSSSB...',
+      '...BBBBBBBBBBBB...',
+      '...hhhhhhhhhhhh...',
+      '....b.b....b.b....',
+      '....b.b....b.b....',
     ],
   },
-  // pi: the letter π, walking.
   pi: {
     tile: '#ffd43b',
-    colors: { p: '#2d5bff', s: '#1d3fc4', k: INK },
+    palette: { B: '#9b7bf2', h: '#b49cf5', b: '#6d56a9', E: '#1a1420', A: '#ffd166' },
     rows: [
-      '....................',
-      '....................',
-      '..pppppppppppppppp..',
-      '.pppppppppppppppppp.',
-      '.ppppppkppppkpppppp.',
-      '.ppppppkppppkpppppp.',
-      '.pppppppppppppppppp.',
-      '..ssssssssssssssss..',
-      '.....pp......pp.....',
-      '.....pp......pp.....',
-      '.....pp......pp.....',
-      '.....pp......pp.....',
-      '...ssss......ssss...',
-      '....................',
-      '....................',
-      '....................',
+      '........A.........',
+      '........b.........',
+      '.....hhhhhhhh.....',
+      '.B..BBBBBBBBBB..B.',
+      '.B.BBEBBBBBBEBB.B.',
+      '.BBBBEBBBBBBEBBBB.',
+      '...BBBBBBBBBBBB...',
+      '....bbbbbbbbbb....',
+      '.....b.b..b.b.....',
+      '.....b.b..b.b.....',
     ],
   },
-  // OpenCode: a round little block with an open mouth, holding up curly braces.
+  // OpenCode is a cube.
   opencode: {
     tile: '#ff8fd0',
-    colors: { w: '#ffffff', g: '#c9c5d3', k: INK },
+    palette: { B: '#f5d76e', h: '#f8e192', b: '#ac974d', E: '#1a1420', K: '#62562c' },
     rows: [
-      '....................',
-      '....................',
-      '......wwwwwwww......',
-      '.....wwwwwwwwww.....',
-      '..kk.wwkwwwwkww.kk..',
-      '..k..wwkwwwwkww..k..',
-      '.k...wwwwwwwwww...k.',
-      '..k..wwwwkkwwww..k..',
-      '..kk.wwwwkkwwww.kk..',
-      '.....wwwwwwwwww.....',
-      '.....gggggggggg.....',
-      '......gggggggg......',
-      '.......gg..gg.......',
-      '.......gg..gg.......',
-      '....................',
-      '....................',
+      '.K.KKKKKKKKKKKK.K.',
+      '.K.KhhhhhhhhhhK.K.',
+      '.K.KBEEBBBBEEBK.K.',
+      '.KKKBEEBBBBEEBKKK.',
+      '...KBBBBBBBBBBK...',
+      '...KBBBbbbbBBBK...',
+      '...KBBBBBBBBBBK...',
+      '...KKKKKKKKKKKK...',
+      '....K.K....K.K....',
+      '....K.K....K.K....',
     ],
   },
 }
 
-/** A sprite as SVG: one path per color, each pixel a 1 × 1 square. */
-export function pixels(s: Sprite): string {
+/** A mascot as SVG, centered on a 20 × 20 grid: one path per color, each pixel a 1 × 1 square. */
+export function pixels(m: Mascot): string {
+  const x0 = (20 - m.rows[0].length) / 2
+  const y0 = Math.floor((20 - m.rows.length) / 2)
   const paths: Record<string, string> = {}
-  s.rows.forEach((row, y) => {
+  m.rows.forEach((row, y) => {
     for (let x = 0; x < row.length; ) {
       const c = row[x]
       let n = 1
       while (row[x + n] === c) n++
-      if (c !== '.') paths[c] = `${paths[c] ?? ''}M${x} ${y}h${n}v1h-${n}z`
+      if (c !== '.') paths[c] = `${paths[c] ?? ''}M${x + x0} ${y + y0}h${n}v1h-${n}z`
       x += n
     }
   })
-  const fills = Object.entries(paths).map(([c, d]) => `<path fill="${s.colors[c]}" d="${d}"/>`)
-  return `<svg viewBox="0 0 20 16" shape-rendering="crispEdges" aria-hidden="true">${fills.join('')}</svg>`
+  const fills = Object.entries(paths).map(([c, d]) => `<path fill="${m.palette[c]}" d="${d}"/>`)
+  return `<svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">${fills.join('')}</svg>`
 }
 
-/** The avatar of the agent with the most tokens. The CLI only writes a page when some agent was used. */
-export const avatarOf = (d: Data): Sprite => AVATARS[d.agents[0].id]
+/** The mascot of the agent with the most tokens. The CLI only writes a page when some agent was used. */
+export const avatarOf = (d: Data): Mascot => MASCOTS[d.agents[0].id]

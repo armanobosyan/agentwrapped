@@ -20,9 +20,8 @@ export const summary: Slide = {
   },
   enter(el, _d, tl) {
     tl.from(el.querySelector('.sm-avatar'), { scale: 0, rotation: -40, duration: 0.9, ease: 'back.out(1.8)' }, 0)
-    slap(tl, el.querySelector('.sm-rank'), 0.7)
-    // The agent hops twice when its rank lands.
-    tl.to(el.querySelector('.sm-avatar svg'), { y: -16, duration: 0.14, ease: 'power2.out', yoyo: true, repeat: 3 }, 0.85)
+    // The mascot hops twice, arms up.
+    tl.to(el.querySelector('.sm-avatar svg'), { y: -16, duration: 0.14, ease: 'power2.out', yoyo: true, repeat: 3 }, 0.75)
     rise(tl, el.querySelectorAll('.sm-id > *'), 0.15, 0.08)
     pop(tl, el.querySelector('.sm-say'), 0.5)
     pop(tl, el.querySelectorAll('.tile'), 0.35, 0.07)
@@ -110,10 +109,7 @@ function card(d: Data, format: Format) {
   return `
     <div class="sm sm-${format}">
       <header class="sm-head">
-        <div class="sm-avatar" style="background:${agent.tile}">
-          ${pixels(agent)}
-          <img class="sm-rank" src="${tier.badge}" alt="${label} badge" style="--zoom:${tier.zoom}">
-        </div>
+        <div class="sm-avatar" role="img" aria-label="${escape(d.agents[0].name)}" style="background:${agent.tile}">${pixels(agent)}</div>
         <div class="sm-id">
           <p class="sm-kicker">my ${d.year} agent rank</p>
           <h2 class="sm-name" style="font-size:${nameSize}px">${label}</h2>

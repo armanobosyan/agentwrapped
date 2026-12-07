@@ -28,17 +28,16 @@
   row-gap: 24px;
 }
 
-/* Who: the top agent as a pixel avatar with the rank badge on its corner, and the rank. */
+/* Who: the top agent's mascot, and the rank. */
 
 .sm-head {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 64px;
+  gap: 40px;
 }
 
 .sm-avatar {
-  position: relative;
   flex: none;
   width: 236px;
   height: 236px;
@@ -52,16 +51,6 @@
 
 .sm-avatar svg {
   width: 94%;
-}
-
-.sm-rank {
-  position: absolute;
-  right: -42px;
-  bottom: -44px;
-  width: 124px;
-  height: 124px;
-  transform: rotate(8deg) scale(var(--zoom, 1));
-  filter: drop-shadow(0 8px 12px rgba(20, 17, 24, 0.3));
 }
 
 .sm-kicker {
@@ -315,12 +304,6 @@
   border-radius: 56px;
 }
 
-.sm-square .sm-rank {
-  width: 104px;
-  height: 104px;
-  right: -42px;
-  bottom: -36px;
-}
 
 .sm-square .sm-grid {
   grid-template-rows: 330px 196px;
@@ -360,12 +343,6 @@
   border-radius: 88px;
 }
 
-.sm-wide .sm-rank {
-  width: 160px;
-  height: 160px;
-  right: -64px;
-  bottom: -56px;
-}
 
 .sm-wide .sm-time {
   top: 40px;
