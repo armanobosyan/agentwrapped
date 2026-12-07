@@ -290,10 +290,22 @@
   margin-top: auto;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   font-size: 26px;
   font-weight: 700;
   color: var(--muted);
+}
+
+/* Where Agent Wrapped lives: the website, then the repository. */
+.sm-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sm-links b {
+  font-weight: 800;
+  color: var(--ink);
 }
 
 /* Square: no model bar, smaller numbers. */
@@ -375,4 +387,10 @@
 
 .sm-wide .sm-foot {
   grid-area: foot;
+  align-items: center;
+}
+
+.sm-wide .sm-links {
+  flex-direction: row;
+  gap: 32px;
 }

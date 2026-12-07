@@ -1,5 +1,6 @@
 import { avatarOf, pixels } from '../avatars'
 import { dayShort, escape, int, short } from '../format'
+import { REPO, WEBSITE } from '../links'
 import { heat, heatLevels, pop, rise, slap } from '../fx'
 import { TIME, rankLabel, tierOf } from '../ranks'
 import type { Format, Slide } from '../story'
@@ -121,6 +122,6 @@ function card(d: Data, format: Format) {
       <div class="sm-grid">${tiles.join('')}</div>
       ${format === 'square' ? '' : models(d)}
       ${year(d)}
-      <footer class="sm-foot"><span class="cmd">npx agent-wrapped</span><span>agent wrapped ${d.year}</span></footer>
+      <footer class="sm-foot"><span class="sm-links"><b>${WEBSITE}</b><span class="cmd">${REPO}</span></span><span class="cmd">npx agent-wrapped</span></footer>
     </div>`
 }

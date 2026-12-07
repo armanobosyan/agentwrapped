@@ -2,6 +2,7 @@ import { zipSync } from 'fflate'
 import { domToBlob } from 'modern-screenshot'
 import { short } from './format'
 import { ICON } from './icons'
+import { WEBSITE } from './links'
 import { rankLabel } from './ranks'
 import type { Format, Slide } from './story'
 import type { Data } from './types'
@@ -166,7 +167,7 @@ export function openShare(slides: Slide[], index: number, data: Data, onClose: (
     await navigator.share({ files: [file] }).catch(() => {})
   })
   sheet.querySelector('[data-act="post"]')!.addEventListener('click', async () => {
-    const text = `Agent rank: ${rankLabel(data)}. ${short(data.totals.tokens)} tokens through my AI agents in ${data.year}. This is my Agent Wrapped.`
+    const text = `Agent rank: ${rankLabel(data)}. ${short(data.totals.tokens)} tokens through my AI agents in ${data.year}. This is my Agent Wrapped: https://${WEBSITE}`
     const intent = window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
     try {
       await copy()
