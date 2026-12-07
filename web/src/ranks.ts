@@ -1,31 +1,42 @@
+import bronze from './art/ranks/bronze.svg'
+import challenger from './art/ranks/challenger.svg'
+import diamond from './art/ranks/diamond.svg'
+import emerald from './art/ranks/emerald.svg'
+import gold from './art/ranks/gold.svg'
+import grandmaster from './art/ranks/grandmaster.svg'
+import iron from './art/ranks/iron.svg'
+import master from './art/ranks/master.svg'
+import platinum from './art/ranks/platinum.svg'
+import silver from './art/ranks/silver.svg'
 import type { Data } from './types'
 
 export interface Tier {
   name: string
+  /** The rank badge image, and how much to enlarge it: simple badges fill less of their box. */
+  badge: string
+  zoom: number
   /** The card background. */
   bg: string
   /** A light tint: tiles, bars and the hottest days. */
   light: string
-  /** The creature's color. */
-  body: string
-  /** The badge metal: highlight, base and shadow. */
-  metal: [string, string, string]
   /** One line for the card. */
   line: string
 }
 
-// Same order and XP thresholds as TIERS in cli/rank.js.
+// Same order and XP thresholds as TIERS in cli/rank.js. The badges are the Shield set from
+// Vector Ranks by RhosGFX (CC0), one colorway and level per tier. Emerald is the Sapphire badge
+// recolored green.
 export const TIERS: Tier[] = [
-  { name: 'Iron', bg: '#6f6c7e', light: '#d9d7e2', body: '#aba8b8', metal: ['#e6e4ec', '#8f8c9c', '#4a4757'], line: 'Everyone starts somewhere.' },
-  { name: 'Bronze', bg: '#a9592f', light: '#f5c9a6', body: '#e3925c', metal: ['#f9d4b2', '#c77a45', '#6e3a1c'], line: 'Warming up.' },
-  { name: 'Silver', bg: '#9aa7bb', light: '#e8edf5', body: '#d3dbe8', metal: ['#ffffff', '#b6c2d4', '#66738a'], line: 'Getting the hang of it.' },
-  { name: 'Gold', bg: '#f2b632', light: '#fff0b8', body: '#ffd24a', metal: ['#fff4c2', '#efb22a', '#9e690a'], line: 'Certified agent enjoyer.' },
-  { name: 'Platinum', bg: '#2fb5a8', light: '#c4f2ec', body: '#65ddd0', metal: ['#dffcf8', '#45c6b9', '#1a7068'], line: 'Agents on speed dial.' },
-  { name: 'Emerald', bg: '#24a85e', light: '#c2f0d4', body: '#50d48a', metal: ['#d8f9e6', '#31bd6c', '#136a38'], line: 'Locked in.' },
-  { name: 'Diamond', bg: '#3567f0', light: '#cddcff', body: '#7ba6ff', metal: ['#e8efff', '#5a8bff', '#2042ad'], line: 'The agents work for you now.' },
-  { name: 'Master', bg: '#7a4fe8', light: '#dccfff', body: '#ae91ff', metal: ['#f0eaff', '#9a74ff', '#4a2aa6'], line: 'Main character energy.' },
-  { name: 'Grandmaster', bg: '#d63a2b', light: '#ffd2cb', body: '#ff7360', metal: ['#ffe4de', '#ff5a45', '#951b0e'], line: 'One step from the top.' },
-  { name: 'Challenger', bg: '#141118', light: '#ffc933', body: '#ffc933', metal: ['#fff6cc', '#f4b92a', '#94650a'], line: 'Final boss of vibe coding.' },
+  { name: 'Iron', badge: iron, zoom: 1.5, bg: '#5f6874', light: '#d5dbe3', line: 'Everyone starts somewhere.' },
+  { name: 'Bronze', badge: bronze, zoom: 1.2, bg: '#a9592f', light: '#f5c9a6', line: 'Warming up.' },
+  { name: 'Silver', badge: silver, zoom: 1.2, bg: '#9aa7bb', light: '#e8edf5', line: 'Getting the hang of it.' },
+  { name: 'Gold', badge: gold, zoom: 1.2, bg: '#f2b632', light: '#fff0b8', line: 'Certified agent enjoyer.' },
+  { name: 'Platinum', badge: platinum, zoom: 1.2, bg: '#2fb5a8', light: '#c4f2ec', line: 'Agents on speed dial.' },
+  { name: 'Emerald', badge: emerald, zoom: 1.2, bg: '#24a85e', light: '#c2f0d4', line: 'Locked in.' },
+  { name: 'Diamond', badge: diamond, zoom: 1.2, bg: '#3567f0', light: '#cddcff', line: 'The agents work for you now.' },
+  { name: 'Master', badge: master, zoom: 1, bg: '#7a4fe8', light: '#dccfff', line: 'Main character energy.' },
+  { name: 'Grandmaster', badge: grandmaster, zoom: 1, bg: '#d63a2b', light: '#ffd2cb', line: 'One step from the top.' },
+  { name: 'Challenger', badge: challenger, zoom: 1, bg: '#141118', light: '#ffc933', line: 'Final boss of agents.' },
 ]
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV']

@@ -39,17 +39,11 @@
 
 .sm-avatar {
   flex: none;
-  width: 290px;
-  margin: -30px -10px -20px -14px;
-  transform: rotate(-4deg);
-  filter: drop-shadow(0 18px 26px rgba(20, 17, 24, 0.3));
-}
-
-.sm-avatar .emblem {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+  width: 260px;
+  height: 260px;
+  margin: -20px -10px -4px -16px;
+  transform: rotate(-4deg) scale(var(--zoom, 1));
+  filter: drop-shadow(0 18px 26px var(--badge-shadow));
 }
 
 .sm-kicker {
@@ -294,7 +288,8 @@
 /* Square: no model bar, smaller numbers. */
 
 .sm-square .sm-avatar {
-  width: 200px;
+  width: 210px;
+  height: 210px;
 }
 
 .sm-square .sm-grid {
@@ -330,7 +325,8 @@
 }
 
 .sm-wide .sm-avatar {
-  width: 330px;
+  width: 360px;
+  height: 360px;
 }
 
 .sm-wide .sm-time {

@@ -1,6 +1,6 @@
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
-import { emblem, googly, inkOn } from '../creature'
+import { inkOn } from '../color'
 import { int, short } from '../format'
 import { count, foot, reveal, rise, slap } from '../fx'
 import { TIERS, TIME, rankLabel, roman, tierOf } from '../ranks'
@@ -52,42 +52,38 @@ export const rank: Slide = {
     const size = Math.min(190, Math.floor(900 / (label.length * 0.62)))
     return `
       <p class="kicker">your ${d.year} rank</p>
-      <div class="rk-stage">
+      <div class="rk-stage${tierOf(d).bg === '#141118' ? ' rk-glow' : ''}">
         ${burst('rk-burst')}
-        ${emblem(tierOf(d), d.rank.tier, d.rank.division, { className: 'rk-emblem' })}
+        <img class="rk-badge" src="${tierOf(d).badge}" alt="${label} badge" style="--zoom:${tierOf(d).zoom}">
         <span class="sticker rk-time" style="--s:#fff">${TIME[d.time]}</span>
       </div>
       <h2 class="rk-name" style="font-size:${size}px">${label}</h2>
       <p class="rk-xp"><b class="num">${int(d.rank.xp)}</b> XP <span>· ${nextStep(d)}</span></p>
       <div class="rk-parts">${parts(d).map(([what, xp]) => `<div><span>${what}</span><b class="num">+${int(xp)}</b></div>`).join('')}</div>
       <div class="rk-ladder">
-        <div class="rk-dots">${TIERS.map((t, i) => `<i class="${i === d.rank.tier ? 'on' : i < d.rank.tier ? 'past' : ''}" style="--c:${t.body}"></i>`).join('')}</div>
+        <div class="rk-steps">${TIERS.map((t, i) => `<img class="${i === d.rank.tier ? 'on' : i < d.rank.tier ? 'past' : ''}" src="${t.badge}" alt="">`).join('')}</div>
         <div class="rk-ends"><span>Iron</span><span>Challenger</span></div>
       </div>
       ${foot(d)}`
   },
   enter(el, d, tl) {
-    const svg = el.querySelector<SVGSVGElement>('.rk-emblem')!
-    googly(svg)
+    const badge = el.querySelector('.rk-badge')!
     tl.from(el.querySelector('.rk-burst'), { scale: 0, opacity: 0, duration: 1.4, ease: 'expo.out' }, 0.2)
     tl.to(el.querySelector('.rk-burst'), { rotation: 60, duration: 11, ease: 'none' }, 0.2)
-    tl.from(svg, { scale: 0.2, opacity: 0, duration: 1, ease: 'back.out(1.8)' }, 0.1)
-    // Wings unfold from the ring, one feather after another.
-    for (const side of ['left', 'right']) {
-      const feathers = svg.querySelectorAll(`.wing-${side} g`)
-      const anchor = svg.querySelector(`.wing-${side} g`)?.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\)/)
-      if (anchor) tl.from(feathers, { scale: 0, svgOrigin: `${anchor[1]} ${anchor[2]}`, duration: 0.7, ease: 'back.out(2.2)', stagger: 0.07 }, 0.55)
-    }
-    tl.from(svg.querySelectorAll('.crown, .gem'), { y: -120, opacity: 0, duration: 0.8, ease: 'bounce.out' }, 0.9)
+    // The badge lands with a spin and a flash, then floats.
+    tl.from(badge, { scale: 0.2, rotation: -18, opacity: 0, duration: 1, ease: 'back.out(1.8)' }, 0.1)
+    tl.fromTo(badge, { filter: 'brightness(2.2)' }, { filter: 'brightness(1)', duration: 0.9, ease: 'power2.out', immediateRender: false }, 0.7)
+    tl.to(badge, { y: -14, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 1.2)
     const split = SplitText.create(el.querySelector('.rk-name'), { type: 'words,chars' })
-    tl.from(split.chars, { scale: 0, rotation: () => gsap.utils.random(-30, 30), duration: 0.7, ease: 'back.out(2.6)', stagger: 0.04 }, 1)
-    count(tl, el.querySelector('.rk-xp b'), d.rank.xp, int, 1.3, 1.6)
-    reveal(tl, el.querySelector('.rk-xp span'), 1.6)
-    rise(tl, el.querySelector('.rk-parts'), 1.6, 0, 60)
-    rise(tl, el.querySelectorAll('.rk-parts > div'), 1.8, 0.1, 20)
-    // Climb the ladder: each tier lights up in turn, then yours lands.
-    tl.from(el.querySelectorAll('.rk-dots i'), { scale: 0, duration: 0.4, ease: 'back.out(3)', stagger: 0.06 }, 2.2)
-    slap(tl, el.querySelector('.rk-time'), 2.4)
-    rise(tl, [el.querySelector('.rk-ends'), el.querySelector('.foot')], 2.4)
+    tl.from(split.chars, { scale: 0, rotation: () => gsap.utils.random(-30, 30), duration: 0.7, ease: 'back.out(2.6)', stagger: 0.04 }, 0.9)
+    rise(tl, el.querySelector('.rk-xp'), 1.15, 0, 20)
+    count(tl, el.querySelector('.rk-xp b'), d.rank.xp, int, 1.2, 1.6)
+    reveal(tl, el.querySelector('.rk-xp span'), 1.5)
+    rise(tl, el.querySelector('.rk-parts'), 1.5, 0, 60)
+    rise(tl, el.querySelectorAll('.rk-parts > div'), 1.7, 0.1, 20)
+    // Climb the ladder: each tier lands in turn, up to yours.
+    tl.from(el.querySelectorAll('.rk-steps img'), { scale: 0, duration: 0.45, ease: 'back.out(3)', stagger: 0.07 }, 2.1)
+    slap(tl, el.querySelector('.rk-time'), 2.3)
+    rise(tl, [el.querySelector('.rk-ends'), el.querySelector('.foot')], 2.3)
   },
 }

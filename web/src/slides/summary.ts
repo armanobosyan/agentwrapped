@@ -1,4 +1,4 @@
-import { emblem, googly, inkOn } from '../creature'
+import { inkOn } from '../color'
 import { dayShort, escape, int, short } from '../format'
 import { heat, heatLevels, pop, rise, slap } from '../fx'
 import { TIME, rankLabel, tierOf } from '../ranks'
@@ -16,8 +16,11 @@ export const summary: Slide = {
   style: (d) => {
     const t = tierOf(d)
     // On the black card the big tile is charcoal, so it still stands out.
-    const big = t.bg === '#141118' ? '#2a2632' : '#141118'
-    return `--bg:${t.bg};--ink:${inkOn(t.bg)};--me:${t.light};--me-ink:${inkOn(t.light)};--big:${big}`
+    const black = t.bg === '#141118'
+    const big = black ? '#2a2632' : '#141118'
+    // A glow keeps the badge's dark outline visible on the black card.
+    const shadow = black ? `${t.light}66` : 'rgba(20, 17, 24, 0.32)'
+    return `--bg:${t.bg};--ink:${inkOn(t.bg)};--me:${t.light};--me-ink:${inkOn(t.light)};--big:${big};--badge-shadow:${shadow}`
   },
   duration: 12,
   render: (d) => card(d, 'story'),
@@ -26,7 +29,6 @@ export const summary: Slide = {
     wide: (d) => card(d, 'wide'),
   },
   enter(el, _d, tl) {
-    googly(el.querySelector<SVGSVGElement>('.sm-avatar .emblem')!)
     tl.from(el.querySelector('.sm-avatar'), { scale: 0, rotation: -40, duration: 0.9, ease: 'back.out(1.8)' }, 0)
     rise(tl, el.querySelectorAll('.sm-id > *'), 0.15, 0.08)
     pop(tl, el.querySelector('.sm-say'), 0.5)
@@ -115,7 +117,7 @@ function card(d: Data, format: Format) {
   return `
     <div class="sm sm-${format}">
       <header class="sm-head">
-        <div class="sm-avatar">${emblem(tier, d.rank.tier, d.rank.division, { compact: true })}</div>
+        <img class="sm-avatar" src="${tier.badge}" alt="${label} badge" style="--zoom:${tier.zoom}">
         <div class="sm-id">
           <p class="sm-kicker">my ${d.year} agent rank</p>
           <h2 class="sm-name" style="font-size:${nameSize}px">${label}</h2>

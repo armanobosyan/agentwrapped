@@ -27,14 +27,21 @@
   z-index: -1;
 }
 
-.rk-emblem {
+.rk-badge {
   position: absolute;
   left: 50%;
-  top: 0;
-  width: 900px;
-  height: 800px;
-  margin-left: -450px;
-  overflow: visible;
+  top: 30px;
+  width: 680px;
+  height: 680px;
+  margin-left: -340px;
+  transform: scale(var(--zoom, 1));
+  transform-origin: 50% 82%;
+  filter: drop-shadow(0 34px 44px rgba(20, 17, 24, 0.35));
+}
+
+/* The black card: a gold glow keeps the badge's outline from vanishing. */
+.rk-glow .rk-badge {
+  filter: drop-shadow(0 0 60px rgba(255, 201, 51, 0.45));
 }
 
 .rk-time {
@@ -104,32 +111,30 @@
   margin: 44px 40px 0;
 }
 
-.rk-dots {
+.rk-steps {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 64px;
+  height: 112px;
 }
 
-.rk-dots i {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--c);
-  opacity: 0.35;
-  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15);
-}
-
-.rk-dots i.past {
-  opacity: 1;
-}
-
-.rk-dots i.on {
+.rk-steps img {
   width: 64px;
   height: 64px;
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+.rk-steps img.past {
   opacity: 1;
-  border: 6px solid #fff;
-  box-shadow: 0 8px 20px rgba(20, 17, 24, 0.3);
+  filter: none;
+}
+
+.rk-steps img.on {
+  width: 112px;
+  height: 112px;
+  opacity: 1;
+  filter: drop-shadow(0 8px 16px rgba(20, 17, 24, 0.35));
 }
 
 .rk-ends {

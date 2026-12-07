@@ -51,6 +51,6 @@ npm run build && node cli/index.js
 
 Add `?at=4` to the page URL to open on the fifth slide, and `?still` to see finished slides without motion.
 
-## Fonts
+## Fonts and art
 
-The page uses [Allo](https://allo.joshpuckett.me) by Josh Puckett and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono). Both are under the SIL Open Font License 1.1. The licenses are in `licenses/`.
+The page uses [Allo](https://allo.joshpuckett.me) by Josh Puckett and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono). Both are under the SIL Open Font License 1.1. The rank badges are the Shield set from [Vector Ranks](https://rhosgfx.itch.io/vector-ranks) by RhosGFX, under CC0. The Emerald badge is the Sapphire badge recolored. The licenses are in `licenses/`.
