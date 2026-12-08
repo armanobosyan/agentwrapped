@@ -6,7 +6,7 @@ import type { Data } from './types'
 async function load(): Promise<Data> {
   if (window.__WRAPPED__) return window.__WRAPPED__
   if (import.meta.env.DEV) return (await import('../dev/sample.json')).default as unknown as Data
-  throw new Error('This page has no data. Run `npx agentwrapped.app` to make yours.')
+  throw new Error('This page has no data. Run `npx try-agent-wrapped` to make yours.')
 }
 
 const app = document.getElementById('app')!

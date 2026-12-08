@@ -11,7 +11,7 @@ Agent Wrapped reads the local history of your coding agents, adds up the year, a
 ## Run
 
 ```sh
-npx agentwrapped.app
+npx try-agent-wrapped
 ```
 
 It needs Node 22.15 or later. A heavy year (25 GB of logs) takes about 25 seconds.
