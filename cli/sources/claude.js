@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { addedLines, commandName } from '../acc.js'
 import { eachLine, findFiles, parse } from '../read.js'
 
 const ASSISTANT = Buffer.from('"type":"assistant"')
 const INTERRUPT = Buffer.from('[Request interrupted by user')
 const NOT_PROMPTS = /^([/!]|(exit|quit|clear|q)$)/i
+const LIMIT_CHECK = /^\/(usage|rate-limit-options)\b/i
 
 function roots() {
   const dirs = process.env.CLAUDE_CONFIG_DIR ? process.env.CLAUDE_CONFIG_DIR.split(',') : []
@@ -43,6 +44,8 @@ export async function collectClaude(acc, files, onFile) {
   const seen = new Map() // message key -> output tokens counted (one message is split over several lines)
   const toolIds = new Set()
   const interrupts = new Set()
+  // Sessions that still have a transcript. Claude Code deletes old ones, and the interrupts in them.
+  const kept = new Set(files.map((file) => basename(file, '.jsonl')))
   let oldest = null
 
   const onAssistant = (o) => {
@@ -110,8 +113,10 @@ export async function collectClaude(acc, files, onFile) {
     await eachLine(join(root, 'history.jsonl'), (line) => {
       const o = parse(line)
       const text = typeof o?.display === 'string' ? o.display.trim() : ''
+      const check = LIMIT_CHECK.exec(text)
+      if (check) acc.limitCheck({ ts: o.timestamp, command: check[1].toLowerCase() })
       if (!text || NOT_PROMPTS.test(text)) return
-      acc.prompt({ agent: 'claude', ts: o.timestamp, session: o.sessionId ?? `history:${o.project}`, project: o.project, text })
+      acc.prompt({ agent: 'claude', ts: o.timestamp, session: o.sessionId ?? `history:${o.project}`, project: o.project, text, transcript: kept.has(o.sessionId) })
     }).catch(() => {})
   }
 

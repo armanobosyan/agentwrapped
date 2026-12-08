@@ -56,6 +56,8 @@ export interface Data {
     last: string | null
   } | null
   topDays: { date: string; tokens: number }[]
+  /** The day with prompts in the most projects, not counting the home folder. */
+  mostProjects: { count: number; date: string } | null
   streak: { days: number; from: string | null; to: string | null; current: number }
   sessions: {
     count: number
@@ -70,6 +72,13 @@ export interface Data {
     longest: number
     questions: number
     interrupts: number
+    /** Prompts whose transcript still exists: the base for `interrupts`. */
+    withTranscript: number
+    /** Prompts from Friday 6 PM to Saturday 3 AM. */
+    fridayNight: number
+    /** Times the person typed /usage and /rate-limit-options in Claude Code. */
+    usageCommand: number
+    rateLimitCommand: number
     please: number
     thanks: number
     sorry: number

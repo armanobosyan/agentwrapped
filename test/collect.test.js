@@ -41,9 +41,12 @@ test('Claude Code: counts split messages once, skips synthetic replies, reads hi
     '{"type":"assistant", broken line',
   ])
   write(join(home, '.claude/history.jsonl'), [
+    { display: 'an idea from before the transcripts', timestamp: Date.parse(at(2, 9)), project: '/work/app', sessionId: 's0' },
     { display: 'please fix the login bug', timestamp: Date.parse(at(10, 14)), project: '/work/app', sessionId: 's1' },
     { display: '/clear', timestamp: Date.parse(at(10, 14, 1)), project: '/work/app', sessionId: 's1' },
     { display: 'exit', timestamp: Date.parse(at(10, 14, 2)), project: '/work/app', sessionId: 's1' },
+    { display: '/usage', timestamp: Date.parse(at(10, 14, 3)), project: '/work/app', sessionId: 's1' },
+    { display: '/rate-limit-options', timestamp: Date.parse(at(10, 14, 4)), project: '/work/app', sessionId: 's1' },
   ])
 
   const acc = createAcc(2026)
@@ -51,9 +54,13 @@ test('Claude Code: counts split messages once, skips synthetic replies, reads hi
   const s = acc.summary()
   assert.equal(s.totals.tokens, 1_210_005)
   assert.equal(s.totals.output, 5)
-  assert.equal(s.totals.prompts, 1)
+  assert.equal(s.totals.prompts, 2)
   assert.equal(s.human.please, 1)
   assert.equal(s.human.interrupts, 1)
+  // The first prompt's session has no transcript, so an interrupt in it could not be seen.
+  assert.equal(s.human.withTranscript, 1)
+  assert.equal(s.human.usageCommand, 1)
+  assert.equal(s.human.rateLimitCommand, 1)
   assert.equal(s.tools.total, 2)
   assert.equal(s.totals.lines, 2)
   assert.deepEqual(s.tools.commands, [{ name: 'git status', count: 1 }])
@@ -149,6 +156,20 @@ test('summary: streaks, sessions running at once, and the time of day', () => {
   assert.equal(s.sessions.peak.count, 3)
   assert.equal(s.sessions.longestStretch.minutes, 26)
   assert.equal(timeOfDay(s), 'midnight')
+})
+
+test('summary: Friday nights and the day with the most projects', () => {
+  const acc = createAcc(2026)
+  const prompt = (day, hour, project) => acc.prompt({ agent: 'claude', ts: new Date(2026, 0, day, hour).getTime(), session: project, project, text: 'go' })
+  // January 2, 2026 is a Friday.
+  prompt(2, 17, '/a') // too early
+  prompt(2, 18, '/a')
+  prompt(3, 2, '/a')
+  prompt(3, 3, '/a') // too late
+  for (const project of ['/a', '/b', '/c', home, '']) prompt(6, 10, project)
+  const s = acc.summary()
+  assert.equal(s.human.fridayNight, 2)
+  assert.deepEqual(s.mostProjects, { count: 3, date: '2026-01-06' })
 })
 
 test('rank: XP from tokens, days, streak and agents at once, then tier and division', () => {

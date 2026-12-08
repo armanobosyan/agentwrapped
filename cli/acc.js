@@ -52,7 +52,19 @@ class Acc {
     this.hours = new Array(24).fill(0)
     this.weekdays = new Array(7).fill(0) // Monday first
     this.tools = { total: 0, lines: 0, categories: {}, names: new Map(), commands: new Map(), mcp: new Map() }
-    this.human = { prompts: 0, words: 0, longest: 0, questions: 0, interrupts: 0, latest: null, short: new Map() }
+    this.human = {
+      prompts: 0,
+      withTranscript: 0, // prompts whose transcript still exists, so their interrupts are counted
+      words: 0,
+      longest: 0,
+      questions: 0,
+      interrupts: 0,
+      fridayNight: 0,
+      usageCommand: 0,
+      rateLimitCommand: 0,
+      latest: null,
+      short: new Map(),
+    }
     for (const key of Object.keys(HUMAN_PATTERNS)) this.human[key] = 0
     this.extraToolCalls = 0
   }
@@ -144,8 +156,11 @@ class Acc {
     p.cost += cost
   }
 
-  /** A prompt the person typed. The text is analyzed here and never stored. */
-  prompt({ agent, ts, session, project, text }) {
+  /**
+   * A prompt the person typed. The text is analyzed here and never stored.
+   * `transcript: false` means the session's transcript is gone, so an interrupt in it can't be seen.
+   */
+  prompt({ agent, ts, session, project, text, transcript = true }) {
     if (!this.inYear(ts)) return
     const t = String(text || '').trim()
     if (!t) return
@@ -177,6 +192,10 @@ class Acc {
     // Minutes after 5 AM, so 3 AM counts as later than 11 PM.
     const late = (d.getHours() * 60 + d.getMinutes() - 300 + 1440) % 1440
     if (!h.latest || late > h.latest.late) h.latest = { late, ts }
+    if (transcript) h.withTranscript++
+    // Friday night: from Friday 6 PM to Saturday 3 AM.
+    const weekday = d.getDay()
+    if ((weekday === 5 && d.getHours() >= 18) || (weekday === 6 && d.getHours() < 3)) h.fridayNight++
   }
 
   /** `inTotal: false` keeps a call out of the total when another source already counted that day. */
@@ -197,6 +216,13 @@ class Acc {
       t.lines += lines
       this.days[this.dayIndex(ts)].lines += lines
     }
+  }
+
+  /** A slash command that checks the plan's limits: `usage` or `rate-limit-options`. */
+  limitCheck({ ts, command }) {
+    if (!this.inYear(ts)) return
+    if (command === 'usage') this.human.usageCommand++
+    else this.human.rateLimitCommand++
   }
 
   interrupt({ ts }) {
@@ -296,6 +322,13 @@ class Acc {
     const lastEstimate = days.findLastIndex((d) => d.estimated)
     const commands = new Map([...this.tools.commands].filter(([name]) => !SHELL_WORDS.has(name)))
 
+    // The day with prompts in the most projects. The home folder and prompts without a folder don't count.
+    let mostProjects = null
+    days.forEach((d, i) => {
+      const count = [...d.projects.keys()].filter((name) => name !== '~' && name !== 'unknown').length
+      if (count > (mostProjects?.count ?? 0)) mostProjects = { count, date: date(i) }
+    })
+
     return {
       v: 1,
       year,
@@ -359,6 +392,7 @@ class Acc {
         last: Number.isFinite(bigDay.last) ? clock(bigDay.last) : null,
       },
       topDays,
+      mostProjects,
       streak: { ...longest, current },
       sessions: {
         count: sessionCount,
@@ -378,6 +412,10 @@ class Acc {
         longest: h.longest,
         questions: h.questions,
         interrupts: h.interrupts,
+        withTranscript: h.withTranscript,
+        fridayNight: h.fridayNight,
+        usageCommand: h.usageCommand,
+        rateLimitCommand: h.rateLimitCommand,
         ...Object.fromEntries(Object.keys(HUMAN_PATTERNS).map((k) => [k, h[k]])),
         favorite: top(h.short, 3),
         latest: h.latest && { time: clock(h.latest.ts), date: date(this.dayIndex(h.latest.ts)) },
