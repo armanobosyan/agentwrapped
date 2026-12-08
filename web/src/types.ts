@@ -85,7 +85,6 @@ export interface Data {
     swear: number
     frustrated: number
     ultrathink: number
-    favorite: Named[]
     latest: { time: string; date: string } | null
   }
   /** Tier 0 (Iron) to 9 (Challenger), division 4 (IV) to 1 (I) below Master, and the XP range of this step. */

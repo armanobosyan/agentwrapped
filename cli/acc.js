@@ -63,7 +63,6 @@ class Acc {
       usageCommand: 0,
       rateLimitCommand: 0,
       latest: null,
-      short: new Map(),
     }
     for (const key of Object.keys(HUMAN_PATTERNS)) this.human[key] = 0
     this.extraToolCalls = 0
@@ -185,10 +184,6 @@ class Acc {
     }
     if (t.endsWith('?')) h.questions++
     for (const [key, rx] of Object.entries(HUMAN_PATTERNS)) if (rx.test(t)) h[key]++
-    if (words <= 3 && t.length <= 24) {
-      const short = t.toLowerCase().replace(/[.!?,]+$/, '')
-      h.short.set(short, (h.short.get(short) || 0) + 1)
-    }
     // Minutes after 5 AM, so 3 AM counts as later than 11 PM.
     const late = (d.getHours() * 60 + d.getMinutes() - 300 + 1440) % 1440
     if (!h.latest || late > h.latest.late) h.latest = { late, ts }
@@ -417,7 +412,6 @@ class Acc {
         usageCommand: h.usageCommand,
         rateLimitCommand: h.rateLimitCommand,
         ...Object.fromEntries(Object.keys(HUMAN_PATTERNS).map((k) => [k, h[k]])),
-        favorite: top(h.short, 3),
         latest: h.latest && { time: clock(h.latest.ts), date: date(this.dayIndex(h.latest.ts)) },
       },
     }
