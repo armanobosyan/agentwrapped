@@ -138,9 +138,8 @@ export function facts(d: Data): Fact[] {
     const claude = d.agents.find((a) => a.id === 'claude')?.prompts ?? h.prompts
     add({
       id: 'limits', group: 'temper', value: int(checks), label: `${times(checks)} you checked your rate limit`,
-      note: [h.usageCommand && `${int(h.usageCommand)} /usage`, h.rateLimitCommand && `${int(h.rateLimitCommand)} /rate-limit-options`]
-        .filter(Boolean)
-        .join(' · '),
+      // Short, because the label already takes two lines.
+      note: h.usageCommand ? `${int(h.usageCommand)} with /usage.` : undefined,
       score: share(checks, TYPICAL.limitChecks, claude),
     })
   }
