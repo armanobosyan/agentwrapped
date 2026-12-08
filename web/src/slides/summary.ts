@@ -120,6 +120,6 @@ function card(d: Data, format: Format) {
       <div class="sm-grid">${tiles.join('')}</div>
       ${format === 'square' ? '' : models(d)}
       ${year(d)}
-      <footer class="sm-foot"><span class="sm-links"><b>${WEBSITE}</b><span class="cmd">${REPO}</span></span><span class="cmd">npx agent-wrapped</span></footer>
+      <footer class="sm-foot"><span class="sm-links"><b>${WEBSITE}</b><span class="cmd">${REPO}</span></span><span class="cmd">npx agentwrapped.app</span></footer>
     </div>`
 }
